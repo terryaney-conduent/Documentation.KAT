@@ -34,6 +34,10 @@
 		},
 		{
 			"version": "3.3",
+			"frozen": true
+		},
+		{
+			"version": "3.4",
 			"frozen": false
 		}
 	],
@@ -121,6 +125,12 @@
 			"date": "2026-11-18",
 			"theme": "Work Item query results stay put while you work, and each query opens with its own default sort.",
 			"sha256": "B691B4FD5DDF6C17A0E5002B3F3D52E2195A1A72DF26BC05A669B59065809247"
+		},
+		{
+			"version": "3.4.0",
+			"date": "2026-11-29",
+			"theme": "Site Metrics arrives on the Dashboard and its own page, Sentinel nodes are configured once, and the rail and Dashboard are easier to tailor.",
+			"sha256": "04EEC23A8E55BAF2F08B234E5F78B492084D788A95F28B4920B6103501CEEDC4"
 		}
 	]
 }

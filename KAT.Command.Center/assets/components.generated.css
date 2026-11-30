@@ -3333,10 +3333,16 @@
   --bs-code-color: var(--kcc-text);
   --bs-box-shadow: var(--kcc-shadow);
   --kcc-brand-conduent: #f47814;
+  --kcc-tooltip-swatch-l-shift: -0.35;
+  --kcc-tooltip-swatch-min-l: 0.25;
+  --kcc-tooltip-swatch-max-l: 0.55;
 }
 
 :root[data-theme=light] {
   color-scheme: light;
+  --kcc-tooltip-swatch-l-shift: 0.3;
+  --kcc-tooltip-swatch-min-l: 0.7;
+  --kcc-tooltip-swatch-max-l: 0.95;
   --kcc-page: #deded9;
   --kcc-surface: #f2f2ed;
   --kcc-raised: #e8e8e2;
@@ -4384,8 +4390,13 @@ rbl-config {
   font-weight: 400;
 }
 
+:is(input, textarea, .form-control)::placeholder,
+.kcc-picker-toggle[data-empty=true] > .kcc-picker-value {
+  color: color-mix(in srgb, var(--kcc-muted) 75%, transparent);
+  opacity: 1;
+}
+
 .kcc-section-head .form-control::placeholder {
-  color: var(--kcc-muted);
   font: inherit;
 }
 
@@ -4724,6 +4735,48 @@ svg.kcc-ctx-ico {
   background: var(--kcc-raised);
   border-radius: var(--kcc-radius);
   animation: kcc-pulse 1.2s ease-in-out infinite alternate;
+}
+
+.kcc-console {
+  padding: var(--kcc-space-3);
+  overflow: auto;
+  border-radius: var(--kcc-input-radius);
+  background: #0d3163;
+  color: #fff;
+  font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+  font-size: var(--kcc-fs-xs);
+  line-height: 1.4;
+}
+
+.kcc-detail-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--kcc-space-3) var(--kcc-space-4);
+  margin-bottom: var(--kcc-space-3);
+}
+
+.kcc-detail-fields dt {
+  margin-bottom: var(--kcc-space-1);
+  color: var(--kcc-muted);
+  font-size: var(--kcc-fs-2xs);
+  font-weight: 400;
+}
+
+.kcc-detail-fields dd {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--kcc-space-2);
+  min-width: 0;
+  margin: 0;
+}
+
+.kcc-detail-fields--meta {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+.kcc-detail-fields--meta > div {
+  grid-column: span 3;
 }
 
 .kcc-display-grid {
@@ -5143,10 +5196,6 @@ label:not(.form-switch) > :is(input[type=checkbox], input[type=radio]):disabled 
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.kcc-picker-toggle[data-empty=true] > .kcc-picker-value {
-  color: var(--kcc-muted);
 }
 
 .kcc-picker-toggle[aria-expanded=true] {
@@ -5856,6 +5905,10 @@ label:not(.form-switch) > :is(input[type=checkbox], input[type=radio]):disabled 
   max-height: max(0px, min(20rem, 50vh - var(--kcc-space-6), var(--kcc-chart-tooltip-room, 100vh) - var(--kcc-space-6)));
   overflow-wrap: anywhere;
   overscroll-behavior: contain;
+}
+
+.kcc-chart-tooltip .kcc-legend-ico {
+  color: oklch(from var(--kcc-swatch) clamp(var(--kcc-tooltip-swatch-min-l), l + var(--kcc-tooltip-swatch-l-shift), var(--kcc-tooltip-swatch-max-l)) clamp(c, c * 1.6, 0.13) h);
 }
 
 .kcc-commits-wi {

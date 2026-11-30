@@ -1,0 +1,67 @@
+<section data-kind="story">
+	<h3>Site Metrics for each client</h3>
+	<p><a href="#/site-metrics">Site Metrics</a> now reads real usage from Sentinel, one client at a time: logins, page requests, calculation requests and web errors. Turn on <strong>Site Metrics (Camelot)</strong> or <strong>Site Metrics (Evolution)</strong> for a node under <a href="#/settings/sentinel">Settings &gt; Sentinel</a>. The Dashboard tile then shows on sites that have a catalog tenant and a compatible node.</p>
+	<p><strong>The Dashboard tile.</strong> Choose a client, and use the arrows or dots to switch nodes when more than one is configured. Each sparkline compares the last seven days with the seven before; hover a day to see all four readings together. <em>As of</em> shows when the window was last read. The tile reads automatically only while it is visible.</p>
+	<figure>
+		<img src="media/releases/3.4.0/site-metrics-kpi.webp" alt="Site Metrics Dashboard tile with a client picker, logins, page requests, calculation requests and errors with seven-day sparklines, and node dots." width="779" height="556">
+	</figure>
+
+	<p><strong>Metric details.</strong> Click the tile's title, or open Site Metrics under Sentinel, for <strong>Last 7 Days</strong>, <strong>Current Week</strong> or <strong>Previous Week</strong>. Select a summary card for its daily chart, or switch on <strong>Combined Metrics</strong>. <strong>Inspect a Day</strong> opens a search scoped to that day. See <a href="#/site-metrics/reading-site-metrics">Reading Site Metrics</a>.</p>
+	<figure>
+		<img src="media/releases/3.4.0/site-metrics-details.webp" alt="Site Metrics page with Node, Client and period pickers, four summary cards, the Pages by Day chart against the prior seven days, and Inspect a Day cards." width="1653" height="969">
+	</figure>
+
+	<p><strong>Top Routes.</strong> The busiest routes for the period, compared with the previous one. <strong>View Requests</strong> on a row opens Ad Hoc with that route's scope already filled in.</p>
+	<figure>
+		<img src="media/releases/3.4.0/site-metrics-top-routes.webp" alt="Top Routes tab listing routes with request bars, counts, average and maximum milliseconds, a Top 20 picker and Show Week toggle." width="1640" height="894">
+	</figure>
+
+	<p><strong>Errors by Type.</strong> Web errors grouped by exception or HTTP status, beside <strong>Errors by Path</strong>, each with the same comparison and drill-through. See <a href="#/site-metrics/reports">Reports and Drills</a>.</p>
+	<figure>
+		<img src="media/releases/3.4.0/site-metrics-errors-by-type.webp" alt="Errors by Type tab comparing each exception or HTTP status for the last and prior seven days, with the change as a percentage." width="1632" height="908">
+	</figure>
+
+	<p><strong>Ad Hoc results.</strong> Search <strong>Web Request Activity (All)</strong> or <strong>(Errors Only)</strong> for one client or All Clients, narrowed by participant, session, route prefix, URL text, HTTP status or exception type. Results load 200 at a time, up to 1,000. The quick filter and column headings filter and sort the loaded rows without searching again; click an Auth ID to copy it. See <a href="#/site-metrics/ad-hoc">Ad Hoc Queries and Details</a>.</p>
+	<figure>
+		<img src="media/releases/3.4.0/site-metrics-ad-hoc.webp" alt="Ad Hoc Query tab with the search form filled in for errors and a result list showing time, client, Auth ID, route, exception type, status and duration." width="1632" height="907">
+	</figure>
+
+	<p><strong>Request details.</strong> Click a row, or choose <strong>View Details</strong> from its menu, for the request's time, Auth ID, Admin Auth ID, duration and diagnostics.</p>
+	<figure>
+		<img src="media/releases/3.4.0/site-metrics-request-details.webp" alt="Request details modal with the request's time, Auth ID, Admin Auth ID and duration above a diagnostics console showing the exception." width="1435" height="960">
+	</figure>
+
+	<p>Reads that keep timing out are stopped to protect Sentinel: four within twenty minutes turn Site Metrics off for that endpoint until you restart KAT Command Center. If that happens, save a copy of your log and send it to the KAT Development team over Teams.</p>
+</section>
+
+<section data-kind="story">
+	<h3>Sentinel nodes in one place</h3>
+	<p><a href="#/settings/sentinel">Settings &gt; Sentinel</a> now lists each Sentinel endpoint once instead of repeating it for every feature. Give a node its name and endpoint, then turn on what it provides: <strong>Site Metrics (Camelot)</strong>, <strong>Site Metrics (Evolution)</strong>, <strong>RBLe Balancer (Monitoring)</strong>, <strong>RBLe Balancer (Settings Publishing)</strong> and <strong>Hangfire Jobs</strong>. Only the options for features that are on can be edited in the node editor. That includes <a href="#/settings/sentinel-site-metrics">Site Metrics</a> polling and the <a href="#/settings/sentinel-balancer">Balancer</a> cluster, hosts and publishing node. Hangfire's refresh interval and failure window are now set per node under <a href="#/settings/sentinel-hangfire">Hangfire Settings</a>. Drag nodes to set their order on the Dashboard and feature pages.</p>
+	<figure>
+		<img src="media/releases/3.4.0/sentinel-node-editor.webp" alt="Sentinel Edit Node pane with name and endpoint, the Features Supported switches, and the Site Metrics and Balancer settings for the features turned on." width="1184" height="1059">
+	</figure>
+	<p>Your existing balancers and Hangfire nodes move over automatically, keeping their hosts, clusters, publishing choices, refresh intervals and failure windows.</p>
+</section>
+
+<section data-kind="improvements" data-title="Dashboard and Navigation Improvements">
+	<ul>
+		<li><strong>Choose what the rail shows.</strong> <a href="#/settings/display">Settings &gt; Display &gt; Sidebar</a> turns rail entries on or off and reorders them by drag or <kbd>Alt</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd>. Groups move among themselves and pages move within their group. CalcEngines and Site Metrics can be hidden on sites that don't support them. A page you hide leaves only the rail; Dashboard tiles and links still open it.</li>
+		<li>The CalcEngines and Site Metrics Dashboard tiles now choose <strong>Show</strong>, <strong>Hide</strong> or <strong>Hide based on Site</strong> in <a href="#/settings/display">Settings &gt; Display &gt; Dashboard</a>. The default, <strong>Hide based on Site</strong>, shows them only on sites that support them.</li>
+		<li>On a <a href="#/reading-dashboard/query-kpi">Work Items query tile</a>, click the <strong>ID</strong>, <strong>Changed</strong> or <strong>Title</strong> header to sort without requerying, and click a <strong>#ID</strong> to copy it.</li>
+		<li>A missing setting hides the Dashboard tile that depends on it, but its page stays in the rail and links to the setting to add. Work Items links to your TFS token or to adding a first query, and Site Scope links to Profile.</li>
+	</ul>
+</section>
+
+<section data-kind="improvements" data-title="Sentinel Improvements">
+	<ul>
+		<li>The RBLe Balancer, Hangfire and Site Metrics tiles share their selected node with their pages and restore it after a normal restart. Site Metrics also remembers each site's last client.</li>
+		<li>The Hangfire tile's <strong>24h Completion</strong> is now <strong>1d Completions</strong>.</li>
+		<li>The Balancer <strong>Host Names</strong> field has a help popover that explains the web-farm requirement.</li>
+	</ul>
+</section>
+
+<section data-kind="fixes">
+	<ul>
+		<li>Opening a commit from a Work Item's <a href="#/work-items/work-item-detail">Commits tab</a> now replaces the Work Item instead of stacking on top of it. Closing Commit Details returns you to that commit on the same tab.</li>
+	</ul>
+</section>

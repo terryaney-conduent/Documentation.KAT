@@ -40,7 +40,7 @@
 		<button class="cc-help-tour-card" type="button" data-help-tour-target="rail">
 			<span class="cc-help-tour-number">02</span>
 			<span><strong>Navigation Rail</strong><small>One entry per section. A badge counts what in it needs you.</small></span>
-			<span class="cc-help-tour-detail">Your saved work item queries sit under Work Items. Releases holds Pipeline and CalcEngines, Sentinel holds Site Scope, Site Metrics, RBLe Balancer and Hangfire, and Tools holds Grazer, Repository Status and the <a href="#/reading-dashboard/diagnostics">Diagnostics</a> menu. A badge is amber when something waits on you and red when it needs more urgent attention. See <em>Rail badges</em> below for what each one counts. The footer shows which KAT Command Center version is running, above the selected site's repository.</span>
+			<span class="cc-help-tour-detail">Your saved work item queries sit under Work Items. Releases holds Pipeline and CalcEngines; Sentinel holds Site Scope, RBLe Balancer and Hangfire. Site Metrics is Dashboard-only. A missing setting hides a dependent tile; open its existing page from the rail for setup guidance. Tools holds Grazer, Repository Status and the <a href="#/reading-dashboard/diagnostics">Diagnostics</a> menu. A badge is amber when something waits on you and red when it needs more urgent attention. See <em>Rail badges</em> below for what each one counts. The footer shows which KAT Command Center version is running, above the selected site's repository.</span>
 		</button>
 		<button class="cc-help-tour-card" type="button" data-help-tour-target="release-kpi">
 			<span class="cc-help-tour-number">03</span>
@@ -66,7 +66,7 @@
 		<button class="cc-help-tour-card" type="button" data-help-tour-target="metrics-kpi">
 			<span class="cc-help-tour-number">07</span>
 			<span><strong>Site Metrics KPI</strong><small>Logins, page requests, calculation requests, and errors.</small></span>
-			<span class="cc-help-tour-detail">It is titled after the site you are on. Site Metrics shows representative sample values, dimmed behind a <b>Coming Soon</b> chip, until the real metrics source is finished.</span>
+			<span class="cc-help-tour-detail">Camelot ESS Nexgen offers one tile with a <b>Client</b> picker. Arrows and dots switch framework-compatible Sentinel nodes in Settings order; the accent dot marks selection, not health. If the remembered node is unavailable, the tile uses the first match without forgetting your preference. Changing either selection refreshes all four readings for that client only. Hover a sparkline for that day's four readings; <em>As of</em> shows when the window last ended. See <a href="#/site-metrics">Site Metrics</a> for stale readings and slow-read protection.</span>
 		</button>
 		<button class="cc-help-tour-card" type="button" data-help-tour-target="happening">
 			<span class="cc-help-tour-number">08</span>
@@ -77,7 +77,7 @@
 </div>
 
 <h2 id="query-kpi">Work Items query KPI</h2>
-<p>A Work Items query turned on in <b>Settings &gt; Display &gt; Dashboard</b> gets a KPI tile listing its tasks in the query's saved <a href="#/settings/work-items-queries">Default Sort</a>, initially Changed (newest first). Manual sorting on the Work Items page does not change the tile's order. Each row shows <b>ID</b>, <b>Changed</b> date and <b>Title</b>, led by the work item type's icon, with a long title cut short (hover it for the whole title). Above the list, the total number of tasks is followed by the query's <a href="#/work-items/reading-chips">threshold counts</a> (Critical, High Severity, Top Priority, High Priority and Old), each number colored the way its chip is on the Work Items page; a count of zero is left out. Click a row to select that query on the Work Items page and open the task; click elsewhere on the tile to just open the query.</p>
+<p>A Work Items query turned on in <b>Settings &gt; Display &gt; Dashboard</b> gets a KPI tile listing its tasks in the query's saved <a href="#/settings/work-items-queries">Default Sort</a>, initially Changed (newest first). Click the bold <b>ID</b>, <b>Changed</b> or <b>Title</b> header to sort the current results without requerying; click it again to reverse the direction. Each tile remembers its manual sort until the app closes and applies it to refreshed results, including added or removed tasks. It does not change the saved default or sorting on the Work Items page; manual sorting there does not change the tile's order. Each row shows a monospace <b>#ID</b>, <b>Changed</b> date and <b>Title</b>, led by the work item type's icon, with a long title cut short (hover it for the whole title). Click the ID to copy it, including the <b>#</b>, without opening the task. Above the list, the total number of tasks is followed by the query's <a href="#/work-items/reading-chips">threshold counts</a> (Critical, High Severity, Top Priority, High Priority and Old), each number colored the way its chip is on the Work Items page; a count of zero is left out. Click a row to open the task; click elsewhere on the tile, outside its controls, to select and open the query on the Work Items page without opening a task.</p>
 
 <h2 id="whats-happening">What's Happening</h2>
 <p><a href="#/oe-schedule/dashboard">OE Schedule</a> is off by default. Turn on <strong>Show OE Schedule Information</strong> in <a href="#/settings/connections-oe-schedule">Settings &gt; Connections</a> to add its tile and the first Sentinel navigation item. The tile shows Clients, Peak Live, Live Today and all Upcoming windows, a daily sparkline, and independent expandable In OE Now and Upcoming lists. Five live and three upcoming clients show initially; Upcoming expands within the next-week/next-five pool, not all future windows. A red sparkline underline marks today. Click the tile or a client to open the schedule.</p>
@@ -166,14 +166,14 @@
 	</tr>
 	<tr>
 		<td>Unknown balancer host</td>
-		<td>A web server not in a balancer's Hosts (Settings &gt; Sentinel · Balancer) answered for it.</td>
+		<td>A web server not in the Sentinel node's <a href="#/settings/sentinel-balancer">Balancer Settings &gt; Host Names</a> answered for it.</td>
 		<td>Opens RBLe Balancer on that balancer and host</td>
 		<td>Until you dismiss it here or on the page</td>
 		<td>Yes, until the app restarts</td>
 	</tr>
 	<tr>
 		<td>Hangfire</td>
-		<td>A node has failed jobs within <b>Failures within</b> days (Settings &gt; Sentinel · Hangfire), in red, or its last read failed (unreachable, denied, Hangfire not configured, or Sentinel could not read it), in amber. One row per node.</td>
+		<td>A node has failed jobs within its own <a href="#/settings/sentinel-hangfire">Failures within</a> window, in red, or its last read failed (unreachable, denied, Hangfire not configured, or Sentinel could not read it), in amber. One row per node.</td>
 		<td>Opens Hangfire on that node</td>
 		<td>While it is</td>
 		<td>No</td>

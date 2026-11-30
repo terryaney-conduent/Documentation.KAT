@@ -8,7 +8,7 @@
 
 <ol class="cc-help-workflow compact">
 	<li><strong>Profile</strong> page: your KAT Management site credentials, your Conduent network account, and a TFS Personal Access Token (PAT).</li>
-	<li><strong>Display</strong> page: adjust the appearance and layout of the application - theme, density, how the rail collapses, and which Dashboard tiles show in what order.</li>
+	<li><strong>Display</strong> page: adjust the appearance and layout of the application - theme, density, how the rail collapses, which rail entries show in what order, and which Dashboard tiles show in what order.</li>
 	<li><strong>Releases</strong> page: how release pipelines are polled, when finished What's Happening items fade, how CalcEngine downloads behave, and which CalcEngine checkouts are flagged.</li>
 	<li><strong>Work Items</strong> page: configure your work item queries and workflow used within the application.</li>
 	<li><strong>Grazer</strong> page: configure local search roots, exclusions, the file-size limit, ZIP/Git/Shared options, replacement confirmations and read-only replacements.</li>
@@ -109,8 +109,12 @@
 		<div class="cc-help-legend-copy">What the rail's collapse button (at the left of the app bar) does. <em>Collapse to icons</em> leaves a strip of section icons; hovering or clicking a group there opens its entries beside it. <em>Hide completely</em> removes the rail so the content takes the full width, and the same button brings it back. Whether the rail is collapsed, its width, and which rail groups are open are remembered when you close the app.</div>
 	</div>
 	<div class="cc-help-legend-row">
+		<div class="cc-help-legend-label">Sidebar</div>
+		<div class="cc-help-legend-copy">Which rail entries show, and in what order, after you save; unlike the rest of Display it does not preview. Drag a row, or press Alt+↑ / Alt+↓ on its handle: Work Items, Releases, Sentinel and Tools move among themselves, and each group's pages move only within that group. Dashboard always comes first. Turning Work Items off hides it and all its queries; query order stays on Work Items &gt; Queries. Releases, Sentinel and Tools leave the rail when none of their pages are on. A page switched off here only leaves the rail: Dashboard tiles, What's Happening rows and links still open it. CalcEngines and Site Metrics choose <em>Show</em>, <em>Hide</em> or <em>Hide based on Site</em>, which shows them only while the selected site supports them, as their Dashboard tiles do. OE Schedule also needs <a href="#/settings/connections-oe-schedule">Show OE Schedule Information</a> on. Debug builds always add Debug Scenarios at the end of Tools.</div>
+	</div>
+	<div class="cc-help-legend-row">
 		<div class="cc-help-legend-label">Dashboard</div>
-		<div class="cc-help-legend-copy">Which tiles the Dashboard shows, and in what order. Drag a row by its grip (or focus the grip and press Alt+&uarr; / Alt+&darr;) to move it, and use its switch to show or hide it. KPI tiles are always half width, two to a row, so an odd number of KPIs before <em>What's Happening</em> leaves a gap; <em>What's Happening</em> is always full width. Each Work Items query can also be shown as a KPI listing its tasks' ID, Changed date and Title; a new query starts hidden.</div>
+		<div class="cc-help-legend-copy">Drag a tile by its grip (or focus the grip and press Alt+&uarr; / Alt+&darr;) to change its order. CalcEngines and Site Metrics default to <strong>Hide based on Site</strong>: CalcEngines needs listing patterns for the selected site; Site Metrics needs a catalog tenant and a compatible Sentinel node. <strong>Show</strong> keeps the tile on unsupported sites with an explanation; <strong>Hide</strong> removes it everywhere. Other tiles use switches. Tiles that need an account, node or endpoint stay hidden until configured, even with Show selected. Errors and empty results do not hide a configured tile. KPI tiles are half width; <em>What's Happening</em> is full width. Each Work Items query can also be shown as a KPI; a new query starts hidden.</div>
 	</div>
 	<div class="cc-help-legend-row cc-help-legend-subheader">
 		<h3 class="cc-help-legend-copy" id="releases">Releases</h3>
@@ -328,43 +332,53 @@
 		<div class="cc-help-legend-copy">Text the Commit review's message box starts with, for example a summary-line template. Blank, the default, starts it empty. You can edit it in the review before committing.</div>
 	</div>
 	<div class="cc-help-legend-row cc-help-legend-subheader">
-		<h3 class="cc-help-legend-copy" id="sentinel-balancer">Sentinel · Balancer</h3>
+		<h3 class="cc-help-legend-copy" id="sentinel">Sentinel</h3>
 	</div>
 	<div class="cc-help-legend-row">
-		<div class="cc-help-legend-label">Setting Publishing Nodes</div>
-		<div class="cc-help-legend-copy">Sentinel endpoints that hold the server credentials to replace an RBLe API's appsettings files. Each has a unique name and a unique <code>http://</code> or <code>https://</code> endpoint without a user name or password. Drag a node by its grip to reorder. Renaming a node keeps the balancers that use it; removing one clears their <em>Use For Settings Publishing</em>, and the footer says so before you save. Publishing nodes are not contacted on Save.</div>
+		<div class="cc-help-legend-label">Sentinel Nodes</div>
+		<div class="cc-help-legend-copy">Enter the name and endpoint once, then turn on the features this node supports. Drag its grip to change its position on the Dashboard and feature pages. Give it a unique name of up to 60 characters and an <code>http://</code> or <code>https://</code> endpoint without sign-in information. New nodes sharing an endpoint need different feature selections. Save in the node editor stages the change; Save in Settings applies it. Balancer and Hangfire options are editable only when their feature is on. The two Site Metrics switches choose which catalog frameworks can use the node.</div>
+	</div>
+	<div class="cc-help-legend-row">
+		<div class="cc-help-legend-label">Hangfire endpoint check</div>
+		<div class="cc-help-legend-copy">Existing Hangfire nodes migrate here automatically; a matching endpoint gains the Hangfire Jobs feature. Save checks newly enabled Hangfire endpoints with your KAT Management credentials. If Sentinel cannot confirm an endpoint, the affected row shows why. <strong>Save anyway</strong> is available when all remaining failures are unconfirmed reads. If Sentinel reports that Hangfire is not configured, correct the node before saving.</div>
+	</div>
+	<div class="cc-help-legend-row cc-help-legend-subheader">
+		<h3 class="cc-help-legend-copy" id="sentinel-site-metrics">Sentinel node &gt; Site Metrics Settings</h3>
+	</div>
+	<div class="cc-help-legend-row">
+		<div class="cc-help-legend-label">Poll Every (minutes)</div>
+		<div class="cc-help-legend-copy">Enabled when either <strong>Site Metrics (Camelot)</strong> or <strong>Site Metrics (Evolution)</strong> is on. Poll Every accepts whole minutes from 5 to 60; default 5. <strong>Include sample participants in polling</strong> starts on and applies to both scheduled and manual reads. Turning both features off keeps these settings without polling.</div>
+	</div>
+	<div class="cc-help-legend-row cc-help-legend-subheader">
+		<h3 class="cc-help-legend-copy" id="sentinel-balancer">Sentinel node &gt; Balancer Settings</h3>
 	</div>
 	<div class="cc-help-legend-row">
 		<div class="cc-help-legend-label">RBLe Balancers</div>
-		<div class="cc-help-legend-copy">One per environment, shown on the Dashboard tile and the <a href="#/rble-balancer">RBLe Balancer</a> page whichever site is selected. Add, edit, undo, remove and reorder them like Work Items queries; edits apply when you save. Save signs in to each new or edited balancer's Sentinel endpoint with your KAT Management credentials and reads it, and stops with the reason when the endpoint cannot be reached, denies you, has no balancer configured, or does not report the cluster. When every failure is one Sentinel could not confirm (it could not be reached, denied you, or failed some other way), <strong>Save anyway</strong> under the list saves without that check; the RBLe Balancer page then reports any problem.</div>
+		<div class="cc-help-legend-copy">Turn on <strong>RBLe Balancer (Monitoring)</strong> to show this node on the Dashboard and the <a href="#/rble-balancer">RBLe Balancer</a> page, independent of the selected site. Existing balancers migrate with their hosts, clusters and publishing choices; extra clusters on an endpoint get separate rows. Save checks a new endpoint or cluster using your KAT Management credentials. If Sentinel cannot confirm it, the row shows why. <strong>Save anyway</strong> is available only for unconfirmed reads, not for a missing cluster, an unconfigured balancer or an invalid publishing choice.</div>
 	</div>
 	<div class="cc-help-legend-row">
-		<div class="cc-help-legend-label">Name, Cluster, Deployment Type</div>
-		<div class="cc-help-legend-copy">The name is how the balancer is shown everywhere, and must be unique. Cluster is the balancer cluster to watch (default <em>Primary</em>), matched to the cluster's key or display name and saved in Sentinel's spelling; each endpoint can watch a cluster once. Deployment Type (default <em>Live</em>) says which deployment's settings files Update Settings replaces.</div>
-	</div>
-	<div class="cc-help-legend-row">
-		<div class="cc-help-legend-label">Sentinel Endpoint</div>
-		<div class="cc-help-legend-copy">The Sentinel API for this environment, an absolute <code>http://</code> or <code>https://</code> URL without a user name or password. Balancers that share an endpoint share one read.</div>
+		<div class="cc-help-legend-label">Cluster and Deployment Type</div>
+		<div class="cc-help-legend-copy">The node's name and endpoint identify the balancer. Cluster is the cluster to watch (default <em>Primary</em>), matched by key or display name and saved in Sentinel's spelling. Each endpoint can watch a cluster once. Balancers on the same endpoint and host share one read. Deployment Type (default <em>Live</em>) chooses which deployment's files Update Settings replaces.</div>
 	</div>
 	<div class="cc-help-legend-row">
 		<div class="cc-help-legend-label">Poll Every (seconds)</div>
 		<div class="cc-help-legend-copy">How often the balancer is read while the Dashboard or the RBLe Balancer page is showing. 1 to 60; default 2.</div>
 	</div>
 	<div class="cc-help-legend-row">
-		<div class="cc-help-legend-label">Use For Settings Publishing</div>
-		<div class="cc-help-legend-copy">The publishing node, listed by name, that reads and replaces this balancer's appsettings files. With <em>None</em>, View Settings, Update Settings and Update All Settings are unavailable.</div>
+		<div class="cc-help-legend-label">Publishing Node</div>
+		<div class="cc-help-legend-copy">Choose a node with <em>RBLe Balancer (Settings Publishing)</em> enabled. It can be this node or a node just added in Settings. Renames keep that reference. If you remove the publisher or turn off publishing, choose another or <em>None</em>. With None, View Settings, Update Settings and Update All Settings are unavailable. A publishing-only endpoint is not contacted on Save.</div>
 	</div>
 	<div class="cc-help-legend-row">
 		<div class="cc-help-legend-label">Host Names</div>
-		<div class="cc-help-legend-copy">In the editor's Hosts section. The web servers running the balancer in this environment, comma separated: at least one, at most 25, each a plain host name without dots. Each must be the web server's machine name. The RBLe Balancer page reads the first one until you choose another in its Host picker, and node actions go to every one of them. A web server that answers but is not listed is reported as an unknown host.</div>
+		<div class="cc-help-legend-copy">The web servers running the balancer in this environment, comma separated: at least one, at most 25, each a plain host name without dots. Each must be the web server's machine name. The field's question-mark popover explains the web-farm requirement. The RBLe Balancer page reads the first one until you choose another in its Host picker, and node actions go to every one of them. A web server that answers but is not listed is reported as an unknown host.</div>
 	</div>
 	<div class="cc-help-legend-row">
 		<div class="cc-help-legend-label">Default Period</div>
-		<div class="cc-help-legend-copy">Under <em>Request Counts</em>. The period the Dashboard tile and the RBLe Balancer page use for request counts, req/s, retries and rejections: last 15 minutes, last hour (the default), last 12 hours or since start. Either can switch it until the app restarts without changing this setting; saving a different default replaces that choice.</div>
+		<div class="cc-help-legend-copy">Under <em>Balancer Request Counts</em> on the main Sentinel pane. The period the Dashboard tile and RBLe Balancer page use for request counts, req/s, retries and rejections: last 15 minutes, last hour (the default), last 12 hours or since start. Either can switch it until restart without changing this setting; saving a different default replaces that choice.</div>
 	</div>
 	<div class="cc-help-legend-row">
 		<div class="cc-help-legend-label">Always replace existing files when downloading settings files</div>
-		<div class="cc-help-legend-copy">Under <em>View Settings Download</em>. View Settings saves a node's file to your Downloads folder as <code>{node}.{file name}</code>. On, an existing file of that name is replaced without asking; off, you are asked whether to replace it, save it somewhere else, or cancel. Off by default.</div>
+		<div class="cc-help-legend-copy">Under <em>Balancer Settings Download</em> on the main Sentinel pane. View Settings saves a node's file to your Downloads folder as <code>{node}.{file name}</code>. On, an existing file of that name is replaced without asking; off, you are asked whether to replace it, save it somewhere else, or cancel. Off by default.</div>
 	</div>
 	<div class="cc-help-legend-row">
 		<div class="cc-help-legend-label">Automatically open settings files after download</div>
@@ -375,31 +389,31 @@
 		<div class="cc-help-legend-copy">Show the saved path with Copy Path, Open Folder and Open File after each download. On by default. Not used while settings files open automatically.</div>
 	</div>
 	<div class="cc-help-legend-row cc-help-legend-subheader">
-		<h3 class="cc-help-legend-copy" id="sentinel-hangfire">Sentinel · Hangfire</h3>
+		<h3 class="cc-help-legend-copy" id="sentinel-hangfire">Sentinel node &gt; Hangfire Settings</h3>
 	</div>
 	<div class="cc-help-legend-row">
-		<div class="cc-help-legend-label">Hangfire Nodes</div>
-		<div class="cc-help-legend-copy">The Sentinel nodes shown on the Dashboard tile and the <a href="#/hangfire">Hangfire</a> page whichever site is selected. Each has a unique name and a unique <code>http://</code> or <code>https://</code> endpoint without a user name or password. Drag a node by its grip to reorder. Save signs in to each new or changed endpoint with your KAT Management credentials and reads its Hangfire summary, and stops with the reason when the endpoint cannot be reached, denies you or has no Hangfire configured. When every failure is one Sentinel could not confirm (it could not be reached, denied you, or failed some other way), <strong>Save anyway</strong> under the list saves without that check; the Hangfire page then reports any problem.</div>
+		<div class="cc-help-legend-label">Choosing nodes</div>
+		<div class="cc-help-legend-copy">Add and reorder nodes under <a href="#/settings/sentinel">Sentinel</a>. Turn on <strong>Hangfire Jobs</strong> for each one you want on the Dashboard and <a href="#/hangfire">Hangfire</a> page, independent of the selected site.</div>
 	</div>
 	<div class="cc-help-legend-row">
 		<div class="cc-help-legend-label">Refresh every (seconds)</div>
-		<div class="cc-help-legend-copy">How often each node's summary is read, whichever page is showing. 30 to 900; default 120.</div>
+		<div class="cc-help-legend-copy">How often this node's summary is read, whichever page is showing. 30 to 900; default 120. Existing nodes start with your previous refresh interval.</div>
 	</div>
 	<div class="cc-help-legend-row">
 		<div class="cc-help-legend-label">Failures within (days)</div>
-		<div class="cc-help-legend-copy">How far back the Dashboard tile, What's Happening and the rail badge count failed jobs. 1 to 7; default 2.</div>
+		<div class="cc-help-legend-copy">How far back the Dashboard tile, What's Happening and the rail badge count failed jobs for this node. 1 to 7; default 2. Existing nodes start with your previous failure window.</div>
 	</div>
 	<div class="cc-help-legend-row">
 		<div class="cc-help-legend-label">Admin source folder</div>
-		<div class="cc-help-legend-copy">Under <em>Job Assemblies</em>. Where Create starts browsing for a job assembly. The selected site's <code>bin</code> DLL supplies job discovery, and that site supplies XML files and <code>Web.config</code>. Required; default <code>C:\BTR\Evolution\Websites\Admin</code>.</div>
+		<div class="cc-help-legend-copy">Under <em>Hangfire Job Assemblies</em> on the main Sentinel pane. Where Create starts browsing for a job assembly. The selected site's <code>bin</code> DLL supplies job discovery, and that site supplies XML files and <code>Web.config</code>. Required; default <code>C:\BTR\Evolution\Websites\Admin</code>.</div>
 	</div>
 	<div class="cc-help-legend-row">
 		<div class="cc-help-legend-label">Release assemblies folder</div>
-		<div class="cc-help-legend-copy">Under <em>Job Assemblies</em>. A flat folder of released <code>Administration.{Client}.dll</code> files. Starts blank; configure it before creating or editing a job. The selected source DLL must have a matching file here, and the package includes this released DLL, never the source copy. Configuration files still come from the selected source site.</div>
+		<div class="cc-help-legend-copy">Under <em>Hangfire Job Assemblies</em>. A flat folder of released <code>Administration.{Client}.dll</code> files. Starts blank; configure it before creating or editing a job. The selected source DLL must have a matching file here, and the package includes this released DLL, never the source copy. Configuration files still come from the selected source site.</div>
 	</div>
 	<div class="cc-help-legend-row">
 		<div class="cc-help-legend-label">Confirm Trigger</div>
-		<div class="cc-help-legend-copy">Under <em>Required Confirmations</em>. Trigger Now on a single schedule asks before it runs. On by default; the confirmation's opt-out turns it off here. A batch trigger and Delete always ask.</div>
+		<div class="cc-help-legend-copy">Under <em>Hangfire Confirmations</em> on the main Sentinel pane. Trigger Now on a single schedule asks before it runs. On by default; the confirmation's opt-out turns it off here. A batch trigger and Delete always ask.</div>
 	</div>
 	<div class="cc-help-legend-row cc-help-legend-subheader">
 		<h3 class="cc-help-legend-copy" id="connections-automatic-updates">Connections > Automatic Updates</h3>

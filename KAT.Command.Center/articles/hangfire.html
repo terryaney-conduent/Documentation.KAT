@@ -6,12 +6,12 @@
 
 <h2 id="what-it-shows">What it shows</h2>
 <p>Every job and schedule comes from Sentinel. Command Center signs in to each node's Sentinel endpoint with your KAT Management credentials (Settings &gt; Profile). It never talks to Hangfire directly.</p>
-<p>The nodes are the ones you add under <a href="#/settings/sentinel-hangfire">Settings &gt; Sentinel · Hangfire</a>. They do not depend on the selected site, and switching sites changes nothing here. Each node's summary is read every <strong>Refresh every</strong> seconds, whichever page is showing.</p>
+<p>Enable <strong>Hangfire Jobs</strong> on nodes under <a href="#/settings/sentinel">Settings &gt; Sentinel</a>. They appear in that order, independent of the selected site. The tile and page share one selection, restored after a normal restart. Each node has its own refresh interval and failure window under <a href="#/settings/sentinel-hangfire">Hangfire Settings</a>.</p>
 
 <h2 id="kpi-tile">The KPI tile</h2>
 <p>The Dashboard tile, titled <strong>Hangfire · {Name}</strong>, shows one node at a time. With more than one configured, the dots and arrows along its footer switch between them, and each dot takes the colour of its node's state. Clicking the tile opens this page on that node. With no nodes configured the tile is hidden, and this page points you to Settings.</p>
 <ul>
-	<li><strong>24h Completion</strong> - jobs that succeeded across the chart's 24 hours. The oldest hour may be partial.</li>
+	<li><strong>1d Completions</strong> - jobs that succeeded across the chart's 24 hours. The oldest hour may be partial.</li>
 	<li><strong>{N}d Failures</strong> - failed jobs within <strong>Failures within</strong> days (Settings), red when there are any. <em>100+</em> means at least that many; the page lists them all.</li>
 	<li><strong>Processing</strong> - jobs running now. <strong>Recurring</strong> - the node's recurring schedules.</li>
 	<li>The chart plots succeeded and failed jobs over the last 24 hours.</li>
@@ -79,4 +79,4 @@
 <p><strong>Create</strong> will not use the ID of a job that already exists: the form says so under Suffix, so edit that job or choose a different suffix. Sentinel checks again when saving, so a job created elsewhere during the upload is not replaced and the rejection also appears under Suffix. <strong>Save</strong> on a job that was deleted elsewhere while you edited it creates it again. Once saved, the form closes and the list reloads with the job. If Sentinel rejects the job, the form stays open with the reason and nothing changes; if it does not answer, the change may still have applied, so check the list before trying again. The assembly you chose stays inside Command Center until it is sent, and is never saved or logged.</p>
 
 <h2 id="refreshing">When it refreshes</h2>
-<p>Every node is read every <strong>Refresh every</strong> seconds, whether or not the Dashboard or this page is showing. <span class="cc-help-chip">↻</span> and <code>F5</code> read now and reload the list. A failed read never raises a warning; the page and tile show it instead, and What's Happening lists a node that is unreachable, denied, not configured or failing to read Hangfire, or that has failed jobs within <strong>Failures within</strong> days.</p>
+<p>Each node is read at its own <strong>Refresh every</strong> interval, whether or not the Dashboard or this page is showing. <span class="cc-help-chip">↻</span> and <code>F5</code> read now and reload the list. A failed read never raises a warning; the page and tile show it instead. What's Happening lists nodes that cannot be read or have failed jobs within their own <strong>Failures within</strong> window.</p>
