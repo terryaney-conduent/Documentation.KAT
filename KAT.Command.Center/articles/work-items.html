@@ -18,28 +18,28 @@
 
 <h2 id="create-queries">Creating Queries Views</h2>
 <p>With no saved queries, the Work Items rail entry still opens the page. Follow its setup link to add your TFS token in Profile or, once configured, to add your first query.</p>
-	<p>Follow the steps below to link TFS queries to KAT Command Center. Queries are added, edited and removed on the <strong>Work Items</strong> page of <a href="#/settings">Settings</a>.</p>
+	<p>Follow the steps below to link TFS queries to KAT Command Center. Queries are added, edited and removed on the <strong>Work Items</strong> page of <a href="#/settings">Preferences</a>.</p>
 
 <figure class="cc-help-shot">
-	<img src="media/settings-work-items.webp" alt="Settings Work Items page scrolled to the Attachments, History and Tags options and the Queries list, with Add above it and Edit, Remove and a drag handle on each query." width="938" height="858" loading="lazy">
+	<img src="media/settings-work-items.webp" alt="Preferences Work Items page scrolled to the Attachments, History and Tags options and the Queries list, with Add above it and Edit, Remove and a drag handle on each query." width="938" height="858" loading="lazy">
 </figure>
 <ol class="cc-help-workflow">
 	<li>Visit <a href="https://tfs.acsgs.com/tfs/PDSI/HRS2/KAT%20Team/_workitems" target="_blank" rel="noopener">TFS Work Items</a>.</li>
 	<li>Create a new query or select existing query under 'My Queries' (or select existing under 'KAT Queries')</li>
 	<li>After selecting a query, the address will be something like <code>.../_workitems?id=00000000-0000-0000-0000-000000000001&_a=query</code>.	Copy the query ID (i.e. <code>00000000-0000-0000-0000-000000000001</code>).</li>
-	<li>In KAT Command Center, open Settings with the Settings button in the app bar, choose <strong>Work Items</strong>, and click <strong>Add</strong> above the <strong>Queries</strong> list (shown above).</li>
+	<li>In KAT Command Center, open Preferences with the Preferences button in the app bar, choose <strong>Work Items</strong>, and click <strong>Add</strong> above the <strong>Queries</strong> list (shown above).</li>
 	<li>Fill in the configuration shown below, then press the footer's <em>Save</em> to put the query in the list.</li>
-	<li>Press <em>Save</em> again to save Settings. The new query appears under <strong>Work Items</strong> in the rail without a refresh.</li>
+	<li>Press <em>Save</em> again to save Preferences. The new query appears under <strong>Work Items</strong> in the rail without a refresh.</li>
 </ol>
 
 <figure class="cc-help-shot" id="add-query-help">
-	<img src="media/settings-edit-query.webp" alt="Settings Edit Query pane with Query ID and Name, the Indicators thresholds, and the Hide query when no work items present and Exclude from What's Happening toggles, above the Query Edits label and the Cancel and Save buttons." width="938" height="858" loading="lazy">
+	<img src="media/settings-edit-query.webp" alt="Preferences Edit Query pane with Query ID and Name, the Indicators thresholds, and the Hide query when no work items present and Exclude from What's Happening toggles, above the Query Edits label and the Cancel and Save buttons." width="938" height="858" loading="lazy">
 </figure>
-<p>While the Add/Edit query pane is open, the footer's <em>Cancel</em> and <em>Save</em> act on this one query - the <em>Query Edits</em> label above them says so.  To change a query later, press <em>Edit</em> on its row. No query edits, additions, or deletions are saved until you press <em>Save</em> from any of the main Settings pages, and <em>Cancel</em> discards all of it.  <a href="#/settings/all-settings">See Settings</a> for explanation of Work Query settings.</p>
+<p>While the Add/Edit query pane is open, the footer's <em>Cancel</em> and <em>Save</em> act on this one query - the <em>Query Edits</em> label above them says so.  To change a query later, press <em>Edit</em> on its row. No query edits, additions, or deletions are saved until you press <em>Save</em> from any of the main Preferences pages, and <em>Cancel</em> discards all of it.  <a href="#/settings/all-settings">See Preferences</a> for explanation of Work Query settings.</p>
 
 <h2 id="query-results">View Query Results</h2>
 <p><a href="#/settings/work-items-whats-happening">What's Happening Display Counts</a> controls which threshold categories appear on the Dashboard: Severity is on by default, Priority and Old are off. These switches do not change this page's indicators or the query's rail counts.</p>
-<p>Select a query under <strong>Work Items</strong> in the rail to view, filter, and sort its results. The section header takes the query's name and shows how many items it has, followed by one chip per indicator the query counts - see <a href="#/settings/all-settings">Settings</a> for the thresholds. Clicking <strong>Work Items</strong> itself opens the page; its caret shows or hides the list of queries.</p>
+<p>Select a query under <strong>Work Items</strong> in the rail to view, filter, and sort its results. The section header takes the query's name and shows how many items it has, followed by one chip per indicator the query counts - see <a href="#/settings/all-settings">Preferences</a> for the thresholds. Clicking <strong>Work Items</strong> itself opens the page; its caret shows or hides the list of queries.</p>
 
 <figure class="cc-help-shot">
 	<img src="media/work-items-query.webp" alt="Work Items query results: the section head with indicator chips, the filter box and the Tags picker, and a sortable grid of work items with ID, Changed, Assigned To, Assigned By, Title, State, Pri, Sev and Triage columns." width="1382" height="559" loading="lazy">
@@ -48,7 +48,7 @@
 <ol class="cc-help-workflow compact">
 	<li>The header always shows icon-only buttons for <strong>Return Triaged</strong> (see below), <strong>View Query In TFS</strong>, refresh and Help. The <strong>+</strong> button before the filter opens <strong>Create New Work Item</strong>. These controls remain visible in narrow windows; there is no header overflow menu. The filter fills the space beside <strong>Tags</strong> and, in card view, <strong>Sort</strong>; these controls stack when necessary.</li>
 	<li><strong>Indicator chips filter.</strong> Click a chip beside the item count to show only the items it counts; click it again to stop. Several chips together show items matching <em>any</em> of them, and combined with the Tags picker and the filter box, rows must match <em>all</em> of them. A chip whose count drops to zero stops filtering. Each query keeps its own filter text, tags, chips and sort, so switching back to a query brings them back.</li>
-	<li><strong>Default Sort.</strong> Each query starts with its saved column and direction from Settings, initially <em>Changed (newest first)</em>. A column-header click or the card view's Sort picker overrides it for that query in the current window; it does not change Settings.</li>
+	<li><strong>Default Sort.</strong> Each query starts with its saved column and direction from Preferences, initially <em>Changed (newest first)</em>. A column-header click or the card view's Sort picker overrides it for that query in the current window; it does not change Preferences.</li>
 	<li>A query set to <strong>Hide query when no work items present</strong> is left out of the rail while it is empty, unless it is the query you have open.</li>
 	<li>The header's ↻ re-runs every query at once (<code>Ctrl+Shift+W</code>); <code>Ctrl+Shift+Q</code> re-runs just the open one.</li>
 	<li>Each row's <strong>⋯</strong> button, before its ID, opens a menu of direct actions on that work item. Sort by clicking column headings.</li>
@@ -79,7 +79,7 @@
 	<li>Comments show newest first with who wrote them and when (hover a time for the exact date). Click a person's avatar to show only their comments; click them again to show everyone. <em>Newest</em>/<em>Oldest</em> flips the order. A long description or repro steps is trimmed with a <em>Show full</em> link, such as <em>Show full repro steps</em>.</li>
 	<li>People show as coloured initials, replaced by their TFS profile photo a moment after the modal opens if they have one. The photos load in the background, so they never hold the comments up, and anyone without a photo simply keeps their initials.</li>
 	<li><em>Related Work</em>, <em>Commits</em> and <em>Builds</em> tabs show linked work items, associated commits and integrated builds; each tab shows its count. Click a linked commit hash to open Commit Details in place of the Work Item. Closing Commit Details returns you to that hash on the same Work Item’s Commits tab. Use a file's diff icon to compare it with the commit's first parent in VS Code. Click the header hash to copy it. A task ID in the full Commit Message opens that task; closing it returns to Commit Details. Use <em>View In TFS</em> on the left of the footer to open the commit on TFS.</li>
-	<li><em>History</em> shows how the item got where it is. Two lanes along the top trace its <em>State</em> and <em>Owner</em>, one stop per change with how long each lasted; a long lane collapses to <em>+N</em>, which expands it (<em>Show less</em> folds it back). Below, every save is listed newest first by day, with each field's old and new value and any link added or removed. One person's back-to-back saves show as one entry, led by "N saves"; the window is set in <a href="#/settings">Settings > Work Items > History</a>. A save that added a comment has a comment button that opens that comment on the <em>Details</em> tab. Links TFS added on its own, such as a build that integrated the item, are marked <em>automatic</em>.</li>
+	<li><em>History</em> shows how the item got where it is. Two lanes along the top trace its <em>State</em> and <em>Owner</em>, one stop per change with how long each lasted; a long lane collapses to <em>+N</em>, which expands it (<em>Show less</em> folds it back). Below, every save is listed newest first by day, with each field's old and new value and any link added or removed. One person's back-to-back saves show as one entry, led by "N saves"; the window is set in <a href="#/settings">Preferences > Work Items > History</a>. A save that added a comment has a comment button that opens that comment on the <em>Details</em> tab. Links TFS added on its own, such as a build that integrated the item, are marked <em>automatic</em>.</li>
 </ol>
 
 <h2 id="share-link">Share a work item</h2>
@@ -103,14 +103,14 @@
 	</thead>
 	<tbody>
 		<tr><td><strong>Edit Task</strong></td><td>current</td><td>current</td><td>current</td><td><em>Edit Task</em> default</td></tr>
-		<tr><td><strong>Triage</strong></td><td>current</td><td><code>Triaged</code></td><td>current</td><td><em>Triage</em> default</td></tr>
+		<tr><td><strong>Triage</strong></td><td><code>Active</code></td><td><code>Triaged</code></td><td>current</td><td><em>Triage</em> default</td></tr>
 		<tr><td><strong>Return Task</strong></td><td>current</td><td><code>Pending</code></td><td>previous owner</td><td><em>Return Task</em> default</td></tr>
 		<tr><td><strong>Close Task</strong></td><td><code>Closed</code></td><td>current</td><td>current</td><td><em>Close Task</em> default</td></tr>
 	</tbody>
 </table>
 <p><strong>Notable Features</strong></p>
 <ol class="cc-help-workflow compact">
-	<li>The form holds Title, Assigned To, Tags, State, Triage, Priority, Severity (Bugs only), a Comment and <a href="#/work-items/attachments">Attachments</a>. The tag picker groups <strong>Custom Tags</strong> from <em>Additional tags</em> in <a href="#/settings">Settings > Work Items</a> first, then <strong>KAT Tags</strong>, then any remaining <strong>Existing Tags</strong>, with exactly one separator between nonempty groups. Empty groups are omitted and duplicate tags appear only once. KAT prefixes are hidden in option labels, but typing <code>KAT</code> as the first search word restricts matches to KAT tags; add more text, such as <code>KAT A</code>, to narrow them. The Create form uses the same grouping.</li>
+	<li>The form holds Title, Assigned To, Tags, State, Triage, Priority, Severity (Bugs only), a Comment and <a href="#/work-items/attachments">Attachments</a>. The tag picker groups <strong>Custom Tags</strong> from <em>Additional tags</em> in <a href="#/settings">Preferences > Work Items</a> first, then <strong>KAT Tags</strong>, then any remaining <strong>Existing Tags</strong>, with exactly one separator between nonempty groups. Empty groups are omitted and duplicate tags appear only once. KAT prefixes are hidden in option labels, but typing <code>KAT</code> as the first search word restricts matches to KAT tags; add more text, such as <code>KAT A</code>, to narrow them. The Create form uses the same grouping.</li>
 	<li>Only the fields you change are written, together with the comment and any attachment changes, as one revision. Saving with no change and no comment simply leaves the form.</li>
 	<li>Title is always required. A field that already had a value cannot be emptied, <em>Return Task</em> needs someone in Assigned To, and <em>Close Task</em> needs a State other than the current one. Problems are marked on the field and counted beside the buttons.</li>
 	<li><em>Edit Task</em> returns to the details after saving; the other three close the detail. Opened straight from the grid, saving or cancelling closes the detail.</li>

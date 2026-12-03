@@ -5,7 +5,7 @@
 </header>
 
 <h2 id="dashboard-tour">Command Center at a glance</h2>
-<p>Select a numbered area to learn how it helps you read the dashboard and make informed decisions. This is the default layout; <a href="#/settings/display">Settings &gt; Display &gt; Dashboard</a> reorders or hides any tile and can add a Work Items query as a KPI.</p>
+<p>Select a numbered area to learn how it helps you read the dashboard and make informed decisions. This is the default layout; <a href="#/settings/display">Preferences &gt; Display &gt; Dashboard</a> reorders or hides any tile and can add a Work Items query as a KPI.</p>
 
 <div class="cc-help-tour" data-help-tour>
 	<div class="cc-help-tour-stage">
@@ -31,11 +31,11 @@
 	<div class="cc-help-tour-cards">
 		<button class="cc-help-tour-card" type="button" data-help-tour-target="application" aria-pressed="false">
 			<span class="cc-help-tour-number">01</span>
-			<span><strong>Application Bar</strong><small>Show or hide the rail, choose the site, change theme, open help, or open Settings.</small></span>
-			<span class="cc-help-tour-detail">The site picker sets which site the Pipeline and CalcEngines sections describe. Work Items and Site Scope do not depend on it. The picker stays unavailable until the first load finishes.</span>
+			<span><strong>Application Bar</strong><small>Show or hide the rail, choose the site, change theme, open help, or open Preferences.</small></span>
+			<span class="cc-help-tour-detail">The header shows the selected site. Click it or press Ctrl+P to open the command palette. Sites become selectable after the first load; navigation, preferences and offline help search are available while sites load.</span>
 			<span class="cc-help-tour-detail">A green dot pulsing beside the title means the background site sweep is running. It says nothing about the health of the site you are on.</span>
 			<span class="cc-help-tour-detail">An amber dot beside a site name means that site's newest release has <b>not</b> finished publishing to every environment. Type <code>*</code> in the site search to see only those sites. See <em>Sites with a release in flight</em> below.</span>
-			<span class="cc-help-tour-detail">The theme button cycles Dark, Light and System. The gear opens Settings, where Profile holds your sign-ins and Display holds your appearance preferences.</span>
+			<span class="cc-help-tour-detail">The theme button cycles Dark, Light and System. The gear opens Preferences, where Profile holds your sign-ins and Display holds your appearance preferences.</span>
 		</button>
 		<button class="cc-help-tour-card" type="button" data-help-tour-target="rail">
 			<span class="cc-help-tour-number">02</span>
@@ -66,7 +66,7 @@
 		<button class="cc-help-tour-card" type="button" data-help-tour-target="metrics-kpi">
 			<span class="cc-help-tour-number">07</span>
 			<span><strong>Site Metrics KPI</strong><small>Logins, page requests, calculation requests, and errors.</small></span>
-			<span class="cc-help-tour-detail">Camelot ESS Nexgen offers one tile with a <b>Client</b> picker. Arrows and dots switch framework-compatible Sentinel nodes in Settings order; the accent dot marks selection, not health. If the remembered node is unavailable, the tile uses the first match without forgetting your preference. Changing either selection refreshes all four readings for that client only. Hover a sparkline for that day's four readings; <em>As of</em> shows when the window last ended. See <a href="#/site-metrics">Site Metrics</a> for stale readings and slow-read protection.</span>
+			<span class="cc-help-tour-detail">Camelot ESS Nexgen offers one tile with a <b>Client</b> picker. Arrows and dots switch framework-compatible Sentinel nodes in Preferences order; the accent dot marks selection, not health. If the remembered node is unavailable, the tile uses the first match without forgetting your preference. Changing either selection refreshes all four readings for that client only. Hover a sparkline for that day's four readings; <em>As of</em> shows when the window last ended. See <a href="#/site-metrics">Site Metrics</a> for stale readings and slow-read protection.</span>
 		</button>
 		<button class="cc-help-tour-card" type="button" data-help-tour-target="happening">
 			<span class="cc-help-tour-number">08</span>
@@ -77,10 +77,10 @@
 </div>
 
 <h2 id="query-kpi">Work Items query KPI</h2>
-<p>A Work Items query turned on in <b>Settings &gt; Display &gt; Dashboard</b> gets a KPI tile listing its tasks in the query's saved <a href="#/settings/work-items-queries">Default Sort</a>, initially Changed (newest first). Click the bold <b>ID</b>, <b>Changed</b> or <b>Title</b> header to sort the current results without requerying; click it again to reverse the direction. Each tile remembers its manual sort until the app closes and applies it to refreshed results, including added or removed tasks. It does not change the saved default or sorting on the Work Items page; manual sorting there does not change the tile's order. Each row shows a monospace <b>#ID</b>, <b>Changed</b> date and <b>Title</b>, led by the work item type's icon, with a long title cut short (hover it for the whole title). Click the ID to copy it, including the <b>#</b>, without opening the task. Above the list, the total number of tasks is followed by the query's <a href="#/work-items/reading-chips">threshold counts</a> (Critical, High Severity, Top Priority, High Priority and Old), each number colored the way its chip is on the Work Items page; a count of zero is left out. Click a row to open the task; click elsewhere on the tile, outside its controls, to select and open the query on the Work Items page without opening a task.</p>
+<p>A Work Items query turned on in <b>Preferences &gt; Display &gt; Dashboard</b> gets a KPI tile listing its tasks in the query's saved <a href="#/settings/work-items-queries">Default Sort</a>, initially Changed (newest first). Click the bold <b>ID</b>, <b>Changed</b> or <b>Title</b> header to sort the current results without requerying; click it again to reverse the direction. Each tile remembers its manual sort until the app closes and applies it to refreshed results, including added or removed tasks. It does not change the saved default or sorting on the Work Items page; manual sorting there does not change the tile's order. Each row shows a monospace <b>#ID</b>, <b>Changed</b> date and <b>Title</b>, led by the work item type's icon, with a long title cut short (hover it for the whole title). Click the ID to copy it, including the <b>#</b>, without opening the task. Above the list, the total number of tasks is followed by the query's <a href="#/work-items/reading-chips">threshold counts</a> (Critical, High Severity, Top Priority, High Priority and Old), each number colored the way its chip is on the Work Items page; a count of zero is left out. Click a row to open the task; click elsewhere on the tile, outside its controls, to select and open the query on the Work Items page without opening a task.</p>
 
 <h2 id="whats-happening">What's Happening</h2>
-<p><a href="#/oe-schedule/dashboard">OE Schedule</a> is off by default. Turn on <strong>Show OE Schedule Information</strong> in <a href="#/settings/connections-oe-schedule">Settings &gt; Connections</a> to add its tile and the first Sentinel navigation item. The tile shows Clients, Peak Live, Live Today and all Upcoming windows, a daily sparkline, and independent expandable In OE Now and Upcoming lists. Five live and three upcoming clients show initially; Upcoming expands within the next-week/next-five pool, not all future windows. A red sparkline underline marks today. Click the tile or a client to open the schedule.</p>
+<p><a href="#/oe-schedule/dashboard">OE Schedule</a> adds its tile once a node has the <strong>OE Schedule</strong> feature in <a href="#/settings/sentinel-oe-schedule">Preferences &gt; Sentinel</a>. The tile shows Clients, Peak Live, Live Today and all Upcoming windows, a daily sparkline, and independent expandable In OE Now and Upcoming lists. Five live and three upcoming clients show initially; Upcoming expands within the next-week/next-five pool, not all future windows. A red sparkline underline marks today. Click the tile or a client to open the schedule.</p>
 <p>The list and section rail badges use the same facts, but do not always count the same things. The Pipeline badge includes approvals, which appear as chips on a release rather than separate rows. A query excluded from What's Happening still badges. The global <a href="#/settings/work-items-whats-happening">What's Happening Display Counts</a> switches also affect this list only: Severity starts on; Priority and Old start off, without changing Work Items or query badges.</p>
 <p>Repository Status has its own <a href="#/settings/repository-status-whats-happening">What's Happening Display Counts</a> switches for behind, ahead and dirty repositories, all on by default. Enabled reasons combine into one row per repository at its strongest color: behind and conflicts are amber; ahead and dirty are red. Five or more repositories of the same color fold into one row, which counts once here. Every Repository Status row can be dismissed; its current reasons stay hidden until restart, including after polls and rescans, but a different reason can appear on the same repository. Repository Status rail badges still count each repository once at its strongest color, independent of these switches and dismissals; root warnings count separately.</p>
 <p>The <b>Dashboard</b> rail entry is different: its red and amber counts match this list's <b>need action</b> and <b>need attention</b> counts exactly. They count displayed rows, including one for a folded group, not underlying items or the sum of other rail badges. Dismissing an actionable row updates both counts together.</p>
@@ -138,7 +138,7 @@
 	</tr>
 	<tr>
 		<td>CalcEngine checkout</td>
-		<td>You have any CalcEngine checked out, or a team member has held one longer than <b>Show team member checkouts after</b> (Settings &gt; Releases). An upper (<code>_PROD</code>) checkout also says it is blocking the pipeline. More than five of yours fold into one row stating how many are past <b>My checkouts turn red after</b>; that row is red when any are old, otherwise amber. More than five of team members' old checkouts fold into one amber row. Leaving the team threshold blank hides their checkout notices.</td>
+		<td>You have any CalcEngine checked out, or a team member has held one longer than <b>Show team member checkouts after</b> (Preferences &gt; Releases). An upper (<code>_PROD</code>) checkout also says it is blocking the pipeline. More than five of yours fold into one row stating how many are past <b>My checkouts turn red after</b>; that row is red when any are old, otherwise amber. More than five of team members' old checkouts fold into one amber row. Leaving the team threshold blank hides their checkout notices.</td>
 		<td>Opens CalcEngines filtered to the file; a folded row opens the page</td>
 		<td>Until checked in</td>
 		<td>No</td>
@@ -203,7 +203,7 @@
 		<td>Successfully deployed</td>
 		<td>A stage finished deploying while its site was selected, or on any site when it leaves approvals you can make. It says who deployed it, how long it took (from approval to finish), and when it finished.</td>
 		<td>Approval chips, when this is the release's newest row (see below)</td>
-		<td>Removes itself after <b>Auto dismiss completed</b> seconds (Settings &gt; Releases), unless it still has approval chips</td>
+		<td>Removes itself after <b>Auto dismiss completed</b> seconds (Preferences &gt; Releases), unless it still has approval chips</td>
 		<td>Yes</td>
 	</tr>
 	<tr>
@@ -239,7 +239,7 @@
 	<li>The <b>left edge</b> is the row's tone:
 		<ul>
 			<li><span class="cc-help-chip cc-help-red">red</span> something is broken: a failed stage or build, a failing site, an unavailable section, or critical or priority 1 items over their threshold.</li>
-			<li><span class="cc-help-chip cc-help-amber">amber</span> something waits on you: a checkout, or high severity, priority 2 or old items. A checkout of yours turns red once it is older than <b>My checkouts turn red after</b> (Settings &gt; Releases); a team member's stays amber.</li>
+			<li><span class="cc-help-chip cc-help-amber">amber</span> something waits on you: a checkout, or high severity, priority 2 or old items. A checkout of yours turns red once it is older than <b>My checkouts turn red after</b> (Preferences &gt; Releases); a team member's stays amber.</li>
 			<li><span class="cc-help-chip cc-help-blue">blue</span> it is in flight.</li>
 			<li><span class="cc-help-chip cc-help-green">green</span> it has just deployed.</li>
 			<li>No edge means it is for your information only.</li>
@@ -269,7 +269,7 @@
 	</tr>
 	<tr>
 		<td>CalcEngines</td>
-		<td>Each CalcEngine checkout listed in What's Happening: a red badge for yours held longer than <b>My checkouts turn red after</b>, and an amber badge for the rest of yours plus a team member's once held longer than <b>Show team member checkouts after</b>. Both are in Settings &gt; Releases. Each shows only when it is not zero.</td>
+		<td>Each CalcEngine checkout listed in What's Happening: a red badge for yours held longer than <b>My checkouts turn red after</b>, and an amber badge for the rest of yours plus a team member's once held longer than <b>Show team member checkouts after</b>. Both are in Preferences &gt; Releases. Each shows only when it is not zero.</td>
 	</tr>
 	<tr>
 		<td>Site Scope</td>

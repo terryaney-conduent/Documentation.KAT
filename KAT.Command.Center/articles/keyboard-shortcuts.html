@@ -30,11 +30,18 @@
 </div>
 
 <h2 id="app-bar">Access keys</h2>
-<p>The <strong>From</strong>/<strong>To</strong> pickers on the Pipeline page and the <strong>CalcEngine Patterns</strong> box on CalcEngines have page-local access keys. On the Pipeline page, hold <code>Alt</code> to underline the From and To letters; they disappear when you let go. CalcEngine Patterns has no visible Alt cue. Like the refresh shortcuts, these keys and <code>/</code> are ignored while a dialog is open - a dialog uses <code>Alt</code> for its own fields.</p>
+<p>Click the current site in the center of the header or press <code>Ctrl+P</code> to type directly in its place. An open dialog keeps its keyboard focus. Choose a category shortcut, repeat a recent command, or pick from the full <strong>Sites</strong> list. The current site is highlighted. Closing the palette restores its name and release dot.</p>
+<p>For more room, choose <strong>Display › Toggle Command Palette Shortcut Hints Off</strong> or turn off <strong>Show command palette shortcut hints</strong> in <a href="#/settings/display">Preferences &gt; Display</a>. Only the six category rows disappear; you can still type their prefixes.</p>
+<p><strong>Recent</strong> shows up to five choices across categories. Sites use a globe, preferences use a gear, and xDS uses the database icon. Typing a category prefix hides those icons. Navigation keeps its sidebar icons and colors, including under <code>nav </code>, and so do Diagnostics commands.</p>
+<p>For RBLe Balancer, Site Metrics or Hangfire, choose the page name to keep its selection, or choose a named node to open it directly. You can also search by node name. Balancer and Hangfire list their enabled nodes across sites. Site Metrics lists only nodes compatible with the current site and monitoring client. If a feature has no eligible nodes, its only navigation command opens <strong>Sentinel Preferences</strong>.</p>
+<p>Toggle commands show their Preferences pane and next state. For example, <strong>Display › Toggle Sidebar Collapse On</strong> collapses an expanded sidebar. An icon-only or hidden sidebar offers <strong>Off</strong> to expand it. Type <code>pref toggle</code> to compare all toggles. Theme choices omit the selected mode. <strong>Check for Updates Now</strong> checks the release folder; when a newer build is ready, install it with the update button in the header.</p>
+<p>Type <code>diag </code> for <strong>Open today's log</strong>, <strong>Snapshot current UI</strong> and <strong>Open log folder</strong>, the same actions as the sidebar's Diagnostics menu. They also appear under <strong>Diagnostics</strong> when you search without a prefix.</p>
+<p>If a command needs an answer, the same search box asks the next question. For example, choose <strong>Create work item...</strong>, then choose a type. The Create form opens with that type selected; nothing is submitted for you. Press <code>Esc</code> at any prompt to cancel.</p>
+<p>Type <code>xds </code> for <strong>Download XML</strong>, <strong>Download JSON</strong> or <strong>Import to local</strong>. Choose a Sentinel node with <a href="#/settings/sentinel-xds">xDS Data</a> turned on (nodes whose sign-in has no xDS access are not listed), then choose a group: your site catalog's groups, with the current site's first, then <strong>Tables</strong>. Sentinel decides which groups you may read. Enter 1-10 comma-separated Auth IDs; leading zeros are kept and Auth IDs are never saved in Recent. Downloads save Profile and History for those IDs to <code>xds.{group}.xml</code> or <code>.json</code> in your Downloads folder, using the <a href="#/settings/sentinel-xds">xDS Download</a> preferences. Import to local asks first, then copies the IDs' xDS and AWS rows into your local databases and lists what was added. Importing <strong>Tables</strong> deletes and reloads your local Tables group; any other group needs Tables loaded first and replaces only the profiles you named. If an import stops partway, rows already written stay; importing again redoes those IDs.</p>
 <div class="cc-help-legend">
 	<div class="cc-help-legend-row">
-		<div class="cc-help-legend-label"><code>/</code></div>
-		<div class="cc-help-legend-copy">Opens the <strong>site picker</strong> with its search box focused, unless you are typing in a box. Type to narrow the list, <code>&uarr;</code>/<code>&darr;</code> (or <code>Page Up</code>/<code>Page Down</code>) to move, <code>Enter</code> to load the highlighted site and <code>Esc</code> to close it without changing anything. With the closed picker focused, typing a letter opens it with that letter already searched.</div>
+		<div class="cc-help-legend-label"><code>Ctrl+P</code></div>
+		<div class="cc-help-legend-copy">Type across all groups, or type a prefix and a space: <code>site </code> searches sites; <code>nav wo it</code> finds Work Items and saved queries; <code>task bug</code> opens the Create Bug form; <code>pref theme</code> lists theme choices; <code>help </code> lists articles and headings. A bare ID or <code>task #123</code> offers to open that work item. After a prefix alone, up to three recent choices come first. Use the arrow keys to move, <code>Enter</code> to choose, or <code>Esc</code> to leave without acting.</div>
 	</div>
 	<div class="cc-help-legend-row">
 		<div class="cc-help-legend-label"><code>Alt+F</code> / <code>Alt+T</code></div>
@@ -80,7 +87,7 @@
 	</div>
 	<div class="cc-help-legend-row">
 		<div class="cc-help-legend-label"><code>t</code></div>
-		<div class="cc-help-legend-copy"><strong>Triage</strong>. Defaults: <code>Triage = Triaged</code>, <code>Comment = Triage default</code>.</div>
+		<div class="cc-help-legend-copy"><strong>Triage</strong>. Defaults: <code>State = Active</code>, <code>Triage = Triaged</code>, <code>Comment = Triage default</code>.</div>
 	</div>
 	<div class="cc-help-legend-row">
 		<div class="cc-help-legend-label"><code>r</code></div>
@@ -131,7 +138,7 @@
 	</div>
 	<div class="cc-help-legend-row">
 		<div class="cc-help-legend-label"><code>t</code></div>
-		<div class="cc-help-legend-copy"><strong>Triage</strong>. Defaults: <code>Triage = Triaged</code>, <code>Comment = Triage default</code>.</div>
+		<div class="cc-help-legend-copy"><strong>Triage</strong>. Defaults: <code>State = Active</code>, <code>Triage = Triaged</code>, <code>Comment = Triage default</code>.</div>
 	</div>
 	<div class="cc-help-legend-row">
 		<div class="cc-help-legend-label"><code>r</code></div>
@@ -173,7 +180,7 @@
 <div class="cc-help-legend">
 	<div class="cc-help-legend-row">
 		<div class="cc-help-legend-label"><code>Ctrl+Enter</code></div>
-		<div class="cc-help-legend-copy"><strong>Validates and saves current edits</strong> in the work item edit form, the batch Return Task dialog and the new work item dialog. To enable this feature, you must turn on <em>Use Ctrl+Enter to submit work item changes</em> in <a href="#/settings">Settings</a>.</div>
+		<div class="cc-help-legend-copy"><strong>Validates and saves current edits</strong> in the work item edit form, the batch Return Task dialog and the new work item dialog. To enable this feature, you must turn on <em>Use Ctrl+Enter to submit work item changes</em> in <a href="#/settings">Preferences</a>.</div>
 	</div>
 	<div class="cc-help-legend-row">
 		<div class="cc-help-legend-label"><code>Esc</code></div>
@@ -243,7 +250,7 @@
 	</div>
 </div>
 
-<h2 id="settings">Settings</h2>
+<h2 id="settings">Preferences</h2>
 <div class="cc-help-legend">
 	<div class="cc-help-legend-row">
 		<div class="cc-help-legend-label"><code>Ctrl+Enter</code></div>
@@ -251,7 +258,7 @@
 	</div>
 	<div class="cc-help-legend-row">
 		<div class="cc-help-legend-label"><code>Enter</code></div>
-		<div class="cc-help-legend-copy">In an account's boxes on <strong>Profile</strong>, <strong>signs in to that one account</strong> and leaves <a href="#/settings">Settings</a> open whatever the answer. Anywhere else it does nothing, so it never saves the form.</div>
+		<div class="cc-help-legend-copy">In an account's boxes on <strong>Profile</strong>, <strong>signs in to that one account</strong> and leaves <a href="#/settings">Preferences</a> open whatever the answer. Anywhere else it does nothing, so it never saves the form.</div>
 	</div>
 	<div class="cc-help-legend-row">
 		<div class="cc-help-legend-label"><code>Esc</code></div>

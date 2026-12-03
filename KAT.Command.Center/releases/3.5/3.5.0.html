@@ -1,0 +1,44 @@
+<section data-kind="story">
+	<h3>CTRL+P EVERYWHERE!!!</h3>
+	<p>You're already trained to use <code>Ctrl+P</code> in VS Code and browser tools, so why shouldn't KCC enjoy the same treatment? Press <code>Ctrl+P</code> on any page, or click the current site in the center of the header, and start typing. One search box now switches sites, opens pages, starts work items, changes preferences and finds help. It replaces the old <code>/</code> site shortcut.</p>
+	<figure>
+		<img src="media/releases/3.5.0/command-palette.webp" alt="The command palette open in the header, showing category shortcuts, recent commands and the Sites list" width="644" height="616">
+	</figure>
+	<p>Search across everything, or narrow to one group by typing a prefix and a space: <code>site</code>, <code>nav</code>, <code>task</code>, <code>pref</code>, <code>xds</code> or <code>help</code>. <strong>Recent</strong> keeps up to five of your choices one keystroke away. Type or paste a work item ID, or <code>task #123</code>, to open it. When a command needs an answer, the same box asks the next question: choose <strong>Create work item...</strong>, pick a type, and the Create form opens with that type selected.</p>
+	<ul>
+		<li><strong>Straight to a node.</strong> RBLe Balancer, Hangfire and Site Metrics list their nodes by name, so you can open the one you want without stopping at the page's picker. Site Metrics offers only nodes that fit the current site.</li>
+		<li><strong>Preferences without the trip.</strong> <code>pref</code> opens any Preferences pane, changes the theme and flips switches such as <strong>Display › Toggle Sidebar Collapse On</strong>. Each toggle names the state it moves to. <strong>Check for Updates Now</strong> is here too.</li>
+		<li><strong>xDS data on demand.</strong> <code>xds</code> downloads Profile and History for up to ten Auth IDs as XML or JSON to your Downloads folder, or imports them into your local databases and lists what was added. Choose a Sentinel node with the <a href="#/settings/sentinel-xds">xDS Data</a> feature, then one of your site catalog's groups; the current site's group comes first. Auth IDs are never saved in Recent.</li>
+		<li><strong>Diagnostics in reach.</strong> <code>diag</code> runs the sidebar's Diagnostics actions: Open today's log, Snapshot current UI and Open log folder.</li>
+		<li><strong>Help by heading.</strong> <code>help</code> finds articles and the headings inside them.</li>
+	</ul>
+	<p>Want the room back? Turn off <strong>Show command palette shortcut hints</strong> in <a href="#/settings/display">Preferences &gt; Display</a> to hide the category rows; the prefixes still work. <a href="#/keyboard-shortcuts/app-bar">Access keys</a> lists every prefix and shortcut.</p>
+</section>
+
+<section data-kind="story">
+	<h3>Site Metrics across tenants</h3>
+	<p><a href="#/site-metrics/reports">Hourly Activity</a> now charts successful logins and calculations with one line per tenant. Choose up to 50 tenants, the page's window or any of the last 13 Eastern weeks, and Live, Test or All calculations. With several tenants, Show Total adds their combined line, and the Calculations card switches between Calcs, Failures and Avg Duration.</p>
+	<p><strong>Inspect a Day</strong> lays the report out as a calendar. Click a point on either chart to see that hour beside its date, then click a Logins or Calculations count to search every selected tenant for that day or hour.</p>
+	<p><a href="#/site-metrics/ad-hoc">Ad Hoc</a> Authentication Events and Calculations searches also take up to 50 clients at once and share one newest-first list. Filter by participant or by whether an exception occurred. Authentication adds session and event types; Calculations add Live, Test or All, a CalcEngine name prefix and an exact exception type. Results arrive 250 rows at a time: click the database count when it shows a + to fetch more, and use the chevrons to revisit earlier ranges. While rows load, Search becomes Cancel.</p>
+</section>
+
+<section data-kind="improvements" data-title="Preferences and Sentinel Improvements">
+	<ul>
+		<li>Settings is now called <strong>Preferences</strong> throughout the app.</li>
+		<li><a href="#/oe-schedule/turning-it-on">OE Schedule</a> now reads from a Sentinel node with the new <strong>OE Schedule</strong> feature in <a href="#/settings/sentinel-oe-schedule">Preferences &gt; Sentinel</a>. Your existing endpoint and poll interval move there automatically. <strong>Show OE Schedule Information</strong> is gone: if you had it off, OE Schedule is hidden in the Sidebar and Dashboard instead, and <a href="#/settings/display">Display</a> controls it from now on.</li>
+		<li>Sentinel nodes add an <strong>xDS Data</strong> feature, and the main Sentinel pane adds <a href="#/settings/sentinel-xds">xDS Download</a> preferences for the palette's xDS downloads.</li>
+		<li>In a narrow window, the header title shortens to KCC.</li>
+	</ul>
+</section>
+
+<section data-kind="improvements" data-title="Work Item Improvements">
+	<ul>
+		<li><a href="#/work-items/comment-reassign">Triage</a> now also sets State to Active by default.</li>
+	</ul>
+</section>
+
+<section data-kind="fixes">
+	<ul>
+		<li>Choosing from a Dashboard tile's menu, such as the Site Metrics tile's picker, no longer also opens that tile's page.</li>
+	</ul>
+</section>

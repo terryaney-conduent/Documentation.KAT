@@ -38,6 +38,10 @@
 		},
 		{
 			"version": "3.4",
+			"frozen": true
+		},
+		{
+			"version": "3.5",
 			"frozen": false
 		}
 	],
@@ -131,6 +135,12 @@
 			"date": "2026-11-29",
 			"theme": "Site Metrics arrives on the Dashboard and its own page, Sentinel nodes are configured once, and the rail and Dashboard are easier to tailor.",
 			"sha256": "04EEC23A8E55BAF2F08B234E5F78B492084D788A95F28B4920B6103501CEEDC4"
+		},
+		{
+			"version": "3.5.0",
+			"date": "2026-12-02",
+			"theme": "Ctrl+P opens a command palette for sites, pages, work items, preferences, xDS data and help, and Site Metrics now reports and searches across many tenants at once.",
+			"sha256": "D5D36A307834FA7F5975DBFEBB6C55B77DEB91C62A27212D7A3382A0086DACCA"
 		}
 	]
 }

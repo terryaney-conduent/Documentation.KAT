@@ -5,14 +5,14 @@
 </header>
 
 <h2 id="what-it-shows">What it shows</h2>
-<p>Every job and schedule comes from Sentinel. Command Center signs in to each node's Sentinel endpoint with your KAT Management credentials (Settings &gt; Profile). It never talks to Hangfire directly.</p>
-<p>Enable <strong>Hangfire Jobs</strong> on nodes under <a href="#/settings/sentinel">Settings &gt; Sentinel</a>. They appear in that order, independent of the selected site. The tile and page share one selection, restored after a normal restart. Each node has its own refresh interval and failure window under <a href="#/settings/sentinel-hangfire">Hangfire Settings</a>.</p>
+<p>Every job and schedule comes from Sentinel. Command Center signs in to each node's Sentinel endpoint with your KAT Management credentials (Preferences &gt; Profile). It never talks to Hangfire directly.</p>
+<p>Enable <strong>Hangfire Jobs</strong> on nodes under <a href="#/settings/sentinel">Preferences &gt; Sentinel</a>. They appear in that order, independent of the selected site. The tile and page share one selection, restored after a normal restart. Each node has its own refresh interval and failure window under <a href="#/settings/sentinel-hangfire">Hangfire Settings</a>.</p>
 
 <h2 id="kpi-tile">The KPI tile</h2>
-<p>The Dashboard tile, titled <strong>Hangfire · {Name}</strong>, shows one node at a time. With more than one configured, the dots and arrows along its footer switch between them, and each dot takes the colour of its node's state. Clicking the tile opens this page on that node. With no nodes configured the tile is hidden, and this page points you to Settings.</p>
+<p>The Dashboard tile, titled <strong>Hangfire · {Name}</strong>, shows one node at a time. With more than one configured, the dots and arrows along its footer switch between them, and each dot takes the colour of its node's state. Clicking the tile opens this page on that node. With no nodes configured the tile is hidden, and this page points you to Preferences.</p>
 <ul>
 	<li><strong>1d Completions</strong> - jobs that succeeded across the chart's 24 hours. The oldest hour may be partial.</li>
-	<li><strong>{N}d Failures</strong> - failed jobs within <strong>Failures within</strong> days (Settings), red when there are any. <em>100+</em> means at least that many; the page lists them all.</li>
+	<li><strong>{N}d Failures</strong> - failed jobs within <strong>Failures within</strong> days (Preferences), red when there are any. <em>100+</em> means at least that many; the page lists them all.</li>
 	<li><strong>Processing</strong> - jobs running now. <strong>Recurring</strong> - the node's recurring schedules.</li>
 	<li>The chart plots succeeded and failed jobs over the last 24 hours.</li>
 	<li>When a read fails, the tile shows why and when the node last answered.</li>
@@ -53,7 +53,7 @@
 	<li><strong>Delete Job</strong> - removes a succeeded or failed job. This cannot be undone.</li>
 	<li><strong>Delete Schedule</strong> - removes a recurring schedule. Jobs it already queued are not deleted.</li>
 </ul>
-<p>Delete always asks you to confirm. Triggering a single schedule asks too, unless you choose <strong>Don't ask me to confirm triggers</strong>; turn it back on with <strong>Confirm Trigger</strong> in Settings. A batch trigger always asks.</p>
+<p>Delete always asks you to confirm. Triggering a single schedule asks too, unless you choose <strong>Don't ask me to confirm triggers</strong>; turn it back on with <strong>Confirm Trigger</strong> in Preferences. A batch trigger always asks.</p>
 
 <h3 id="batch">Batch actions</h3>
 <p>On the Jobs tab, <strong>Delete Jobs</strong> starts selecting jobs to delete. On the Recurring tab, <strong>Batch Action</strong> offers <strong>Trigger Now</strong> and <strong>Delete Schedules</strong>; its main button repeats the last one you chose.</p>
@@ -66,8 +66,8 @@
 <p>Nothing changes on the page until Sentinel answers; the list then reloads.</p>
 
 <h2 id="create-edit">Creating and editing</h2>
-<p><strong>Create</strong> appears on the Recurring tab when you may create jobs on the node. Both Create and Edit start by asking for the job assembly: an <code>Administration.{Client}.dll</code> in a site's <code>bin</code> folder. The browser opens in the Admin source folder (Settings), or the client's <code>bin</code> folder when editing. Command Center reads the assembly's job types without running it, and the client's <code>Configuration.xml</code> decides whether a job type is a <em>Report</em>. An assembly that cannot be used says why, and the form does not open: above the list for Create, on the job's row for Edit.</p>
-<p>Set the <strong>Release assemblies folder</strong> in Settings to the flat folder containing released client DLLs. A file with the same name as the selected source DLL must exist directly in that folder before the form opens. At Save, Command Center checks again and packages the released DLL, not the selected source copy; Report XML files and optional <code>Web.config</code> still come from the selected source site. There is no fallback to the source DLL. Changing the release folder requires choosing the assembly again.</p>
+<p><strong>Create</strong> appears on the Recurring tab when you may create jobs on the node. Both Create and Edit start by asking for the job assembly: an <code>Administration.{Client}.dll</code> in a site's <code>bin</code> folder. The browser opens in the Admin source folder (Preferences), or the client's <code>bin</code> folder when editing. Command Center reads the assembly's job types without running it, and the client's <code>Configuration.xml</code> decides whether a job type is a <em>Report</em>. An assembly that cannot be used says why, and the form does not open: above the list for Create, on the job's row for Edit.</p>
+<p>Set the <strong>Release assemblies folder</strong> in Preferences to the flat folder containing released client DLLs. A file with the same name as the selected source DLL must exist directly in that folder before the form opens. At Save, Command Center checks again and packages the released DLL, not the selected source copy; Report XML files and optional <code>Web.config</code> still come from the selected source site. There is no fallback to the source DLL. Changing the release folder requires choosing the assembly again.</p>
 <div class="cc-help-legend">
 	<div class="cc-help-legend-row"><div class="cc-help-legend-label">Job Type, Suffix</div><div class="cc-help-legend-copy">Create only. The recurring ID is <code>{Client}.{Job Type}</code>, plus <code>.{Suffix}</code> when one is given (letters, digits, <code>_</code> or <code>-</code>) so one job type can run on several schedules.</div></div>
 	<div class="cc-help-legend-row"><div class="cc-help-legend-label">Cron</div><div class="cc-help-legend-copy">When it runs, in Central Standard Time. <strong>CRON Syntax Help</strong> opens a cron reference.</div></div>
