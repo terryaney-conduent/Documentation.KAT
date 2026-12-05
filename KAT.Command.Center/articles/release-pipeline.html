@@ -2,6 +2,7 @@
 	<div class="cc-help-eyebrow">Command Center · 7 minute read</div>
 	<h1>Releases · Pipeline</h1>
 	<p class="cc-help-lede">Use this page to understand each release environment, approve pending gates, redeploy canceled stages, queue a build, remove stale releases through a reviewed cleanup plan, and compare the commits between two releases.</p>
+	<p>See how <a href="#/whats-happening/release-pipeline">Release Pipeline contributes to What's Happening</a>, from failures and work in flight to approval chips.</p>
 </header>
 
 <p>The page lists the site's builds and releases first, then the <b>From</b> and <b>To</b> release cards, then the commits between those two releases. Open it from the <b>Releases</b> group in the rail, or click the <b>Releases · Pipeline</b> tile on the Dashboard.</p>
@@ -14,8 +15,8 @@
 <p><strong>Notable Features</strong></p>
 <ol class="cc-help-workflow compact">
 	<li>View and manage all active releases for a Site or API</li>
-	<li><b>Queue Build</b> in the <b>Commits</b> bar is enabled when the loaded data includes <b>Needs Build</b> commits, even if Show Pending is off or a filter hides them, or when the newest build row failed. Otherwise its tooltip says no pending commits need a build. A successful build triggers a new release generation.</li>
-	<li>Click a failed build chip to open the <b>Queue Build</b> confirmation, even when there are no unbuilt commits. Its tooltip offers to queue a new build.</li>
+	<li><b>Queue Build</b> in the <b>Commits</b> bar is enabled when the loaded data includes <b>Needs Build</b> commits, even if Show Pending is off or a filter hides them, or when the newest build row failed. Otherwise its tooltip says no pending commits need a build. It is disabled while a build is queued or running, and after a successful queue the <b>Needs Build</b> commits move to <b>New</b> until the next refresh. A successful build triggers a new release generation.</li>
+	<li>Click a failed build chip to open the <b>Queue Build</b> confirmation, even when there are no unbuilt commits, unless another build is already queued or running. Its tooltip offers to queue a new build.</li>
 	<li>Hover over environment chips to see their state, who triggered, approved, or rejected it and when each environment state occurred</li>
 	<li>Stale release cleanup; automatically removes outdated, unfinished releases to keep the pipeline clean or manually delete completed and covered releases</li>
 	<li>See the commits each release carries; see <a href="#/release-pipeline/release-differences">Release Differences</a></li>
@@ -208,7 +209,7 @@
 	<li>See commits across <b>all repositories required to build the site or API</b> to be included in the current release (not just commits isolated to the site or API repository)</li>
 	<li>Uses the same <b>From</b> and <b>To</b> as the rest of the page; see <a href="#/release-pipeline/from-to-detection">From and To Detection</a>.</li>
 	<li><b>Filter commits...</b> matches any part of the full Git hash, creator, or full comment, ignoring case. Repositories with no matches disappear; with <b>Show Pending</b> on, empty release groups and <b>Needs Build</b> disappear too. Clear the input to restore them.</li>
-	<li><b>Show Pending</b> on the right of the <b>Commits</b> bar appears when there is pending work, followed by <b>Queue Build</b>. It shows release candidates newer than the current <b>From</b> release and commits that have not been published yet; click it again (<b>Hide Pending</b>) to return to the plain comparison. At narrow widths these buttons show icons with tooltips.</li>
+	<li><b>Show Pending</b> on the right of the <b>Commits</b> bar appears when there is pending work, followed by <b>Queue Build</b>. It shows release candidates newer than the current <b>From</b> release and commits that have not been published yet; click it again (<b>Hide Pending</b>) to return to the plain comparison. When the site has nothing to compare (for example, only one release), Show Pending still lists the <b>Needs Build</b> commits newer than the latest successful build. At narrow widths these buttons show icons with tooltips.</li>
 	<li>Click a commit hash to inspect its metadata and changed files. Click the header hash to copy it. Task IDs in the full Commit Message open their Work Item; closing it returns to Commit Details. Use a file's diff icon to compare it with the commit's first parent in VS Code; root commits have no file comparison, and binary, unavailable or over-4-MiB file versions show why they cannot be compared. Use <b>View In TFS</b> on the left of the footer to open the commit on TFS.</li>
 	<li>Open an associated work item via the <code>#work-item</code> reference in a commit comment.</li>
 	<li>Read the complete commit comment with the details button when the comment has more lines or is cut off.</li>

@@ -1,0 +1,151 @@
+<header class="cc-help-article-header">
+	<div class="cc-help-eyebrow">Orientation</div>
+	<h1>What's Happening</h1>
+	<p class="cc-help-lede">A focused to-do list for Command Center: what needs your action, what deserves attention, and what is moving right now. Use it to decide where to look next without visiting every page.</p>
+</header>
+
+<p>What's Happening brings together work item thresholds, release activity, checkouts, service problems and repository changes. Click a row to open its component with the relevant context. A row about another site selects that site first; a release approval chip can act without switching sites.</p>
+<p>It is not a copy of the navigation rail. The rail counts each component's outstanding items; this list applies its own display choices, combines related items and remembers dismissals. A rail badge can remain even when that component has no row here.</p>
+
+<h2 id="reading-the-list">Reading the list</h2>
+<p>The row's icon identifies its component. Its left edge and main text show its tone; embedded chips keep their own colors.</p>
+<table class="cc-help-table">
+	<tr><th>Tone</th><th>Meaning</th></tr>
+	<tr><td><span class="cc-help-chip cc-help-red">Red</span></td><td>Needs action: a failure, an unavailable section, critical or priority 1 work, an overdue checkout of yours, or an ahead or dirty repository.</td></tr>
+	<tr><td><span class="cc-help-chip cc-help-amber">Amber</span></td><td>Needs attention: a warning, high severity, priority 2 or old work, a checkout, or a repository behind its upstream.</td></tr>
+	<tr><td><span class="cc-help-chip cc-help-blue">Blue</span></td><td>A build or deployment is in flight.</td></tr>
+	<tr><td><span class="cc-help-chip cc-help-green">Green</span></td><td>A stage has just deployed successfully.</td></tr>
+	<tr><td>No colored edge</td><td>Information, such as cleanup ready, commits waiting for a build or an OE window.</td></tr>
+</table>
+<p>The header counts displayed rows by color. Its <strong>need you</strong> total and the Dashboard rail badge count only red and amber rows, after folding and dismissal. They do not add up the other navigation badges. Informational rows do not increase that total.</p>
+<p>More than five rows of one kind usually fold into one row; its tooltip lists the first ten items. Repository Status folds at five repositories of the same tone. A folded row counts once here, not once per underlying item. Watched build and release rows never fold.</p>
+<p>State rows remain while their condition holds. News rows have a <strong>&times;</strong> and may also expire automatically. The tables below name the exceptions. Red action-error text means an action was refused; hover the row to read the server's message.</p>
+
+<h2 id="work-items"><svg class="kcc-icon me-1" aria-hidden="true"><use href="#kcc-i-work"></use></svg>Work Items</h2>
+<p>Each query can contribute items that cross its configured thresholds. Overlapping categories still produce one row per item in that query, with red taking precedence.</p>
+<div class="table-responsive" tabindex="0" role="region" aria-label="Work Items activity rules">
+<table class="cc-help-table">
+	<tr><th>Row</th><th>Appears when</th><th>Actions</th><th>Lasts</th><th>&times;</th></tr>
+	<tr><td>Flagged work item</td><td>An item meets a query threshold in an enabled global display category: critical or high severity, priority 1 or 2, or old. Only enabled categories contribute labels and tone.</td><td>Opens the query.</td><td>While the item meets the displayed threshold and is not dismissed.</td><td>Yes, until modified or restart</td></tr>
+	<tr><td>Query unavailable</td><td>The query returns an error and is not excluded from What's Happening.</td><td>Opens the query.</td><td>Until it loads successfully.</td><td>No</td></tr>
+</table>
+</div>
+<p><strong>Why the badge can differ:</strong> query rail badges use all of the query's configured thresholds. <a href="#/settings/work-items-whats-happening">Preferences &gt; Work Items &gt; What's Happening Display Counts</a> controls this list separately: <strong>Severity</strong> starts on; <strong>Priority</strong> and <strong>Old</strong> start off. For example, two priority 1 items can give a query a red badge of 2 but no row here when Priority is off. Each query's <a href="#/settings/work-items-queries">Exclude from What's Happening</a> setting also removes its activity rows without removing its badge.</p>
+<p>Dismissing an item hides it across every query until its Changed Date changes or the app restarts. A folded dismissal covers only its currently offered items. Refreshes and temporary disappearance do not restore them; query rail badges are unchanged.</p>
+<p>See <a href="#/work-items">Work Items</a> for query chips, thresholds and task controls.</p>
+
+<h2 id="release-pipeline"><svg class="kcc-icon me-1" aria-hidden="true"><use href="#kcc-i-pipe"></use></svg>Release Pipeline</h2>
+<p>The selected site's Pipeline contributes persistent facts. Builds and releases the app watches can also stay in the list after you change site.</p>
+<div class="table-responsive" tabindex="0" role="region" aria-label="Release Pipeline activity rules">
+<table class="cc-help-table">
+	<tr><th>Row</th><th>Appears when</th><th>Actions</th><th>Lasts</th><th>&times;</th></tr>
+	<tr><td>Waiting for approval</td><td>A release has stages you can approve and no watched row already carries its approval chips. One amber row per release.</td><td>Opens Pipeline; each offered environment chip asks you to confirm its approval.</td><td>While approvals remain and are not dismissed.</td><td>Yes, until restart</td></tr>
+	<tr><td>Failed stage</td><td>A stage failed or partially succeeded and no newer release covers it.</td><td>Opens Pipeline; redeploy is offered when available.</td><td>Until a newer release covers it or the condition clears.</td><td>No</td></tr>
+	<tr><td>Failed build</td><td>A build on the selected site's Pipeline failed or was canceled.</td><td>Opens Pipeline; Queue Build is offered when available.</td><td>Until it leaves the card.</td><td>No</td></tr>
+	<tr><td>Commits waiting for a build</td><td>The Pipeline found commits no build includes yet.</td><td>Opens Pipeline.</td><td>Until built, changing site or dismissal.</td><td>Yes, until restart</td></tr>
+	<tr><td>Cleanup ready</td><td>The Pipeline has cleanup actions ready.</td><td>Opens Pipeline.</td><td>While actions are ready and not dismissed.</td><td>Yes, until restart</td></tr>
+	<tr><td>Queued, running or deploying</td><td>A build or release is in flight on a visited site, or one you started from the app. Each deploying stage has its own row and elapsed time from approval.</td><td>Opens Pipeline. Available approval chips sit on the release's newest row.</td><td>Until it finishes, even after changing site.</td><td>No</td></tr>
+	<tr><td>Successfully deployed</td><td>A stage finished while its site was selected, or on another site when it leaves approvals you can make. The row names the deployer, duration and finish time.</td><td>Available approval chips sit on the release's newest row.</td><td><a href="#/settings/releases">Auto dismiss completed</a> seconds, unless it still has approval chips.</td><td>Yes</td></tr>
+	<tr><td>Failed (watched)</td><td>A watched build or stage failed and the selected site's Pipeline is not already showing it.</td><td>Opens its Pipeline; redeploy or Queue Build is offered when available.</td><td>Until dismissed.</td><td>Yes</td></tr>
+	<tr><td>No longer watched</td><td>The app stopped watching something that stopped changing. The row is red.</td><td>Opens its Pipeline.</td><td>Until dismissed.</td><td>Yes</td></tr>
+	<tr><td>Already approved</td><td>Someone else had already approved the stage when you approved from its chip.</td><td>No additional approval action.</td><td>10 minutes.</td><td>Yes</td></tr>
+</table>
+</div>
+<p><strong>Why the badge can differ:</strong> Pipeline's rail badge counts approvals you can make plus uncovered failed stages and failed or canceled builds. Three approvals on one release produce one standing amber row with three chips, not three amber rows. If a watched row already carries those chips, no standing row is added.</p>
+<p><strong>Approval chips</strong> show one chip per stage you can approve now, on the release's newest watched row or, when no watched row carries them, its standing amber row. As stages start and finish, the chips move to the newest watched row; an older completed row can then expire. Clicking a chip asks you to confirm and names the site. Standing approval rows are never folded; each counts once toward Dashboard attention, regardless of its chip count. Dismissing a standing or completed approval-bearing row hides that site's release approvals until restart, even across refreshes and site changes. Approvals remain available on Pipeline. Pending approvals alone do not start pipeline polling.</p>
+<p>Environment chips follow <a href="#/release-pipeline">Pipeline</a>: the environment's color when deployed, deploying or waiting for approval, red when failed, and gray while queued.</p>
+
+<h2 id="calcengines"><svg class="kcc-icon me-1" aria-hidden="true"><use href="#kcc-i-calc"></use></svg>CalcEngines</h2>
+<p>Checkouts call attention to files that may need checking in. Recent approvals and promotions show what changed on the selected site.</p>
+<div class="table-responsive" tabindex="0" role="region" aria-label="CalcEngines activity rules">
+<table class="cc-help-table">
+	<tr><th>Row</th><th>Appears when</th><th>Actions</th><th>Lasts</th><th>&times;</th></tr>
+	<tr><td>Your checkout</td><td>You have a CalcEngine checked out. Amber turns red after <strong>My checkouts turn red after</strong>. An upper (<code>_PROD</code>) checkout also says it is blocking the pipeline.</td><td>Opens CalcEngines filtered to the file; a folded row opens the page.</td><td>Until checked in.</td><td>No</td></tr>
+	<tr><td>Team member checkout</td><td>A team member has held a file longer than <strong>Show team member checkouts after</strong>. The row stays amber; leaving this preference blank hides team checkout notices.</td><td>Opens CalcEngines filtered to the file; a folded row opens the page.</td><td>Until checked in.</td><td>No</td></tr>
+	<tr><td>Approved or promoted</td><td>Someone outside the KAT team approved or promoted a CalcEngine. The chip names its new environment; the text includes the authority when recorded.</td><td>Opens CalcEngines filtered to the file.</td><td>8 hours or until changing site.</td><td>Yes, until restart</td></tr>
+</table>
+</div>
+<p>Thresholds live in <a href="#/settings/releases">Preferences &gt; Releases</a>. More than five of your checkouts fold into one row, red if any are overdue; team members' old checkouts fold separately. The CalcEngines rail badge counts each qualifying checkout, not folded rows. See <a href="#/calcengine-pipeline">CalcEngines</a> for file actions.</p>
+
+<h2 id="site-metrics"><svg class="kcc-icon me-1" aria-hidden="true"><use href="#kcc-i-metrics"></use></svg>Site Metrics</h2>
+<p>Repeated slow telemetry reads trigger a protective stop rather than continuing to call an overloaded endpoint.</p>
+<div class="table-responsive" tabindex="0" role="region" aria-label="Site Metrics activity rules">
+<table class="cc-help-table">
+	<tr><th>Row</th><th>Appears when</th><th>Actions</th><th>Lasts</th><th>&times;</th></tr>
+	<tr><td>Repeated slow reads</td><td>An endpoint reaches the slow-read guard's limit and the Site Metrics KPI is displayed. The row is red and names the node.</td><td>Follow its instruction to save the log and send it to the KAT Development team.</td><td>Until restart; hiding the KPI hides the notice, not the guard.</td><td>No</td></tr>
+</table>
+</div>
+<p>Site Metrics never adds its own rail badge. Its visible red notice does count toward the Dashboard badge. See <a href="#/site-metrics">Site Metrics</a> for read limits, stale values and slow-read protection.</p>
+
+<h2 id="rble-balancer"><svg class="kcc-icon me-1" aria-hidden="true"><use href="#kcc-i-balancer"></use></svg>RBLe Balancer</h2>
+<p>Each configured balancer contributes its most pressing problem on its selected host. Unknown hosts contribute separate warnings.</p>
+<div class="table-responsive" tabindex="0" role="region" aria-label="RBLe Balancer activity rules">
+<table class="cc-help-table">
+	<tr><th>Row</th><th>Appears when</th><th>Actions</th><th>Lasts</th><th>&times;</th></tr>
+	<tr><td>Balancer problem</td><td>A read failed, or a node is unhealthy, the cluster is missing, settings were not applied, or node load reports are failing. Unhealthy nodes are red; other problems are amber.</td><td>Opens RBLe Balancer on that balancer.</td><td>While the problem remains.</td><td>No</td></tr>
+	<tr><td>Unknown host</td><td>A web server not in the balancer's configured <a href="#/settings/sentinel-balancer">Host Names</a> answered for it.</td><td>Opens RBLe Balancer on that balancer and host.</td><td>Until dismissed here or on the page.</td><td>Yes, until restart</td></tr>
+</table>
+</div>
+<p>The balancer rail badges split its problem rows into red and amber counts. See <a href="#/rble-balancer">RBLe Balancer</a> for health states, host selection and controls.</p>
+
+<h2 id="site-scope"><svg class="kcc-icon me-1" aria-hidden="true"><use href="#kcc-i-scope"></use></svg>Site Scope</h2>
+<p>Non-QA sites with failing or warning status appear here so you can go straight to their monitoring evidence.</p>
+<div class="table-responsive" tabindex="0" role="region" aria-label="Site Scope activity rules">
+<table class="cc-help-table">
+	<tr><th>Row</th><th>Appears when</th><th>Actions</th><th>Lasts</th><th>&times;</th></tr>
+	<tr><td>Failing site</td><td>A non-QA site is failing. The row is red.</td><td>Opens Site Scope.</td><td>While failing.</td><td>No</td></tr>
+	<tr><td>Site warning</td><td>A non-QA site has warnings. The row is amber.</td><td>Opens Site Scope.</td><td>While warning.</td><td>No</td></tr>
+</table>
+</div>
+<p>The Site Scope rail badge counts failing sites only, not warnings. Each kind folds separately above five sites in this list. See <a href="#/site-scope">Site Scope</a> for runs, alerts and on-call information.</p>
+
+<h2 id="hangfire"><svg class="kcc-icon me-1" aria-hidden="true"><use href="#kcc-i-hangfire"></use></svg>Hangfire</h2>
+<p>One row per node highlights recent failed jobs or a node Command Center cannot read.</p>
+<div class="table-responsive" tabindex="0" role="region" aria-label="Hangfire activity rules">
+<table class="cc-help-table">
+	<tr><th>Row</th><th>Appears when</th><th>Actions</th><th>Lasts</th><th>&times;</th></tr>
+	<tr><td>Failed jobs</td><td>A node has failed jobs within its own <a href="#/settings/sentinel-hangfire">Failures within</a> window. The row is red.</td><td>Opens Hangfire on that node.</td><td>While failures remain in that window.</td><td>No</td></tr>
+	<tr><td>Node unavailable</td><td>The last read failed: unreachable, denied, Hangfire not configured, or Sentinel could not read it. The row is amber.</td><td>Opens Hangfire on that node.</td><td>Until a successful read.</td><td>No</td></tr>
+</table>
+</div>
+<p>The Hangfire rail badge counts nodes with failed jobs, not failed jobs themselves or unreadable nodes. See <a href="#/hangfire">Hangfire</a> for failure details and permitted job actions.</p>
+
+<h2 id="oe-schedule"><svg class="kcc-icon me-1" aria-hidden="true"><use href="#kcc-i-oe"></use></svg>OE Schedule</h2>
+<p>These are planning reminders, not tasks or alerts. They use the same active clients and upcoming pool as the Dashboard tile.</p>
+<div class="table-responsive" tabindex="0" role="region" aria-label="OE Schedule activity rules">
+<table class="cc-help-table">
+	<tr><th>Row</th><th>Appears when</th><th>Actions</th><th>Lasts</th><th>&times;</th></tr>
+	<tr><td>In OE now</td><td>A ready schedule has active clients. Each row shows days left or that today is the last day.</td><td>Opens OE Schedule.</td><td>While active in a successfully loaded schedule and not dismissed.</td><td>Yes, until restart</td></tr>
+	<tr><td>Starting soon</td><td>Clients start within seven days; if fewer than five qualify, the pool fills with the next starts up to five.</td><td>Opens OE Schedule.</td><td>While in the upcoming pool of a ready schedule and not dismissed.</td><td>Yes, until restart</td></tr>
+</table>
+</div>
+<p>Active and upcoming groups each fold above five clients. Neither has a colored edge, adds a rail badge or increases <strong>need you</strong>. Rows disappear while the schedule is loading or has failed. See <a href="#/oe-schedule">OE Schedule</a> for setup, polling and the calendar.</p>
+<p>Informational dismissals last until restart, including refreshes and site changes. Pipeline and CalcEngine information is remembered separately for each site; OE dismissals apply across sites. Folded dismissals cover only offered members. Queued, running and deploying watches remain non-dismissible, with their existing completion auto-dismiss behavior.</p>
+
+<h2 id="repository-status"><svg class="kcc-icon me-1" aria-hidden="true"><use href="#kcc-i-repo-status"></use></svg>Repository Status</h2>
+<p>Related reasons across a repository's checkouts combine into one row at its strongest tone. Red takes precedence over amber.</p>
+<div class="table-responsive" tabindex="0" role="region" aria-label="Repository Status activity rules">
+<table class="cc-help-table">
+	<tr><th>Row</th><th>Appears when</th><th>Actions</th><th>Lasts</th><th>&times;</th></tr>
+	<tr><td>Behind</td><td>A checkout is behind upstream and <strong>Behind</strong> display is on. Amber.</td><td>Opens Repository Status; Pull is offered where eligible.</td><td>While behind and not dismissed.</td><td>Yes, until restart</td></tr>
+	<tr><td>Ahead or dirty</td><td>A checkout is ahead or has uncommitted changes and the corresponding display switch is on. Red.</td><td>Opens Repository Status on the repository.</td><td>While that reason remains and is not dismissed.</td><td>Yes, until restart</td></tr>
+	<tr><td>Conflict or unfinished operation</td><td>A checkout has merge conflicts or an operation to finish. Amber; independent of display switches.</td><td>Opens Repository Status on the repository.</td><td>While unresolved and not dismissed.</td><td>Yes, until restart</td></tr>
+	<tr><td>Root warning</td><td>A configured repository root is missing or unreadable.</td><td>Opens Repository Status.</td><td>While the warning remains and is not dismissed.</td><td>Yes, until restart</td></tr>
+	<tr><td>Pull failed</td><td>A Pull started from What's Happening failed.</td><td>Opens Repository Status.</td><td>Until dismissed.</td><td>Yes</td></tr>
+</table>
+</div>
+<p><a href="#/settings/repository-status-whats-happening">Preferences &gt; Repository Status &gt; What's Happening Display Counts</a> offers independent <strong>Behind</strong>, <strong>Ahead</strong> and <strong>Dirty</strong> switches, all on by default. They do not change conflicts, root warnings or rail badges.</p>
+<p>Five or more repositories of the same tone fold into one row. For example, seven red repositories can produce a red rail badge of 7 but only one red activity row and a Dashboard count of 1.</p>
+<p>Dismissal remembers each repository/reason, or root/reason, until restart. Polls, rescans, temporary disappearance and switch changes do not restore it; a different reason can still appear. Dismissing a folded row hides only the reasons it currently offers, not future members.</p>
+<p>The rail independently counts each repository once at its strongest tone, plus root warnings separately, regardless of display switches and dismissals. See <a href="#/tools/repository-status">Repository Status</a> for checkout details and Git actions.</p>
+
+<h2 id="shared-notices"><svg class="kcc-icon me-1" aria-hidden="true"><use href="#kcc-i-diag"></use></svg>Shared notices</h2>
+<p>These rows explain problems affecting a section or the application, rather than a specific task.</p>
+<div class="table-responsive" tabindex="0" role="region" aria-label="Shared activity notices">
+<table class="cc-help-table">
+	<tr><th>Row</th><th>Appears when</th><th>Actions</th><th>Lasts</th><th>&times;</th></tr>
+	<tr><td>Section unavailable</td><td>A section failed to load or is not signed in. Red. Query errors follow the Work Items exclusion setting above.</td><td>Opens the affected section.</td><td>Until it loads.</td><td>No</td></tr>
+	<tr><td>Warning</td><td>A warning is shown in the bar at the bottom of the window.</td><td>No row action.</td><td>While the warning is shown.</td><td>No</td></tr>
+</table>
+</div>
+<p>A section's <strong>!</strong> rail badge means it could not load; hover it for the reason. The Dashboard counts visible red and amber rows, not the warning bar or other badges separately. Grazer root problems stay on the Grazer page rather than contributing their own activity rows.</p>

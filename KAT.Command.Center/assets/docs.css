@@ -389,6 +389,11 @@ img {
 	padding-left: 20px
 }
 
+.kd-toc a:has(> .kcc-icon) {
+	display: flex;
+	align-items: center
+}
+
 .kd-toc a:hover,
 .kd-toc a.is-active {
 	color: var(--kcc-success);

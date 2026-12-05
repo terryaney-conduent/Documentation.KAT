@@ -1,6 +1,7 @@
 <header class="cc-help-article-header">
 	<h1>OE Schedule</h1>
 	<p class="cc-help-lede">See which clients are in Open Enrollment now, who starts next, and where the busiest days fall.</p>
+	<p>See how <a href="#/whats-happening/oe-schedule">OE Schedule contributes to What's Happening</a> with informational reminders for active and upcoming windows.</p>
 </header>
 
 <h2 id="turning-it-on">Turning It On</h2>
@@ -29,7 +30,7 @@
 </figure>
 <p><strong>In OE Now</strong> lists the earliest ending windows first, showing five initially. Days Left includes today; the final day reads <strong>Last day</strong>. <strong>Upcoming</strong> includes everyone starting within seven days; when fewer than five qualify, it fills with the next starts up to five. Three rows show initially. Each list has its own <strong>Show N More</strong> and <strong>Show Fewer</strong>; Upcoming expands only its eligible pool, while its callout counts all future windows.</p>
 <p>Click a tile or client row to open the page. <a href="#/settings/display">Preferences &gt; Display &gt; Dashboard</a> can reorder or hide this tile without stopping polling.</p>
-<p>What's Happening uses the same Active clients and Upcoming pool. Each group folds into one row when it has more than five clients; hover for their details. These rows are informational, have no dismiss or write action, and never increase rail badges or <em>N need you</em>. Rows disappear while a read is loading or has failed.</p>
+<p>What's Happening uses the same Active clients and Upcoming pool. Each group folds into one row when it has more than five clients; hover for their details. These rows are informational, have no write action, and never increase rail badges or <em>N need you</em>. Dismissals last until restart across refreshes and site changes; a folded dismissal covers only its offered clients. Rows disappear while a read is loading or has failed.</p>
 
 <h2 id="refreshing">Refreshing and Failures</h2>
 <p>The schedule loads at startup when a node has OE Schedule, when you turn the feature on or change that node's endpoint, and every <strong>Poll Every (hours)</strong> interval regardless of which page is visible. The accepted range is 1 to 168 hours. Refresh on the page or tile reads immediately; <code>F5</code> does so while the page is open. Concurrent reads are not duplicated.</p>

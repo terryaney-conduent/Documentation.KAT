@@ -160,6 +160,7 @@
 
 		const links = headings.map(h => {
 			const label = h.textContent.trim();
+			const icon = h.querySelector('svg.kcc-icon');
 			const pageId = pageOf ? pageOf(h) : currentId;
 			const permalink = document.createElement('a');
 			permalink.className = 'kd-anchor';
@@ -169,7 +170,7 @@
 			h.appendChild(permalink);
 			// In the What's New view a TOC click scrolls in place (see the toc click handler) rather
 			// than leaving for the patch's own page.
-			return `<a class="${h.tagName === 'H3' ? 'is-sub' : ''}" href="${href(pageId, h.id)}" data-target="${escapeHtml(h.id)}">${escapeHtml(label)}</a>`;
+			return `<a class="${h.tagName === 'H3' ? 'is-sub' : ''}" href="${href(pageId, h.id)}" data-target="${escapeHtml(h.id)}">${icon ? icon.outerHTML : ''}${escapeHtml(label)}</a>`;
 		});
 
 		toc.innerHTML = `<div class="kd-toc-title">On this page</div>${links.join('')}`;

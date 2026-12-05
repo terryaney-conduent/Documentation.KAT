@@ -38,7 +38,7 @@
 <p>KAT Command Center needs three sign-ins, all entered on the Profile page of Preferences: your KAT Management site credentials, your Conduent network account, and a TFS Personal Access Token (PAT).</p>
 
 <h3 id="create-pat">TFS PAT</h3>
-<p>The PAT enables the Release and Work Items management application features.  Follow the steps below to set up your PAT for KAT Command Center.</p>
+<p>The PAT enables the Release and Work Items management application features. Before using TFS features, configure exactly one Sentinel node with the TFS Gateway feature and ensure Sentinel can sign in to KAT DataStore. All KAT Command Center TFS reads and writes, including images and PAT verification, go through that node; there is no direct connection fallback. KAT Command Center sends the PAT to Sentinel per request and never exposes it to the browser. Follow the steps below to set up your PAT.</p>
 <ol class="cc-help-workflow">
 	<li>Visit <a href="https://tfs.acsgs.com/tfs/PDSI/_details/security/tokens" target="_blank" rel="noopener">TFS Personal Access Tokens (PAT)</a>.</li>
 	<li>In the Personal access tokens page, click the 'Add' button to create a new token.</li>
@@ -137,7 +137,7 @@
 	</div>
 	<div class="cc-help-legend-row">
 		<div class="cc-help-legend-label">What's Happening: Auto dismiss completed after (seconds)</div>
-		<div class="cc-help-legend-copy">How long a build or deployment that finished successfully stays in the Dashboard's <a href="#/reading-dashboard/whats-happening">What's Happening</a> list before fading out. Failures stay until you dismiss them. 10 by default.</div>
+		<div class="cc-help-legend-copy">How long a build or deployment that finished successfully stays in the Dashboard's <a href="#/whats-happening/release-pipeline">What's Happening</a> list before fading out. Failures stay until you dismiss them. 10 by default.</div>
 	</div>
 	<div class="cc-help-legend-row">
 		<div class="cc-help-legend-label">Always replace existing files when downloading CalcEngines</div>
@@ -152,12 +152,64 @@
 		<div class="cc-help-legend-copy">Show the saved path with Copy Path, Open Folder and Open CalcEngine after each download. On by default. Not used while CalcEngines open automatically.</div>
 	</div>
 	<div class="cc-help-legend-row">
+		<div class="cc-help-legend-label">Command Palette: Immediately navigate to Pipeline when selecting new site</div>
+		<div class="cc-help-legend-copy">On by default. Selecting a different site in the command palette opens Pipeline after the site changes successfully. Turn it off to stay on the current page. Selecting the current site again does not navigate.</div>
+	</div>
+	<div class="cc-help-legend-row">
 		<div class="cc-help-legend-label">Checkout Alerts: My checkouts turn red after (days)</div>
 		<div class="cc-help-legend-copy">Your CalcEngine checkouts always show in What's Happening and count on the CalcEngines rail badge, in amber, turning red once checked out longer than this many days. Blank uses 3.</div>
 	</div>
 	<div class="cc-help-legend-row">
 		<div class="cc-help-legend-label">Checkout Alerts: Show team member checkouts after (days)</div>
 		<div class="cc-help-legend-copy">Someone else's CalcEngine checkout shows in amber once it has been checked out longer than this many days. 3 by default; leave it blank to not show team members' checkouts.</div>
+	</div>
+	<div class="cc-help-legend-row cc-help-legend-subheader">
+		<h3 class="cc-help-legend-copy" id="work-items-queries">Work Items > Queries</h3>
+	</div>
+	<div class="cc-help-legend-row">
+		<div class="cc-help-legend-label">Order</div>
+		<div class="cc-help-legend-copy">The queries' order is the order of their entries in the rail and their chips on the Work Items page. Drag a query by its grip, or focus the grip and press <code>Alt+↑</code> / <code>Alt+↓</code>; the new order is saved with Save.</div>
+	</div>
+	<div class="cc-help-legend-row">
+		<div class="cc-help-legend-label">Query ID and Name</div>
+		<div class="cc-help-legend-copy">Use the saved TFS query ID from its URL and choose the label shown in the rail and the Work Items header.</div>
+	</div>
+	<div class="cc-help-legend-row">
+		<div class="cc-help-legend-label">Default Sort</div>
+		<div class="cc-help-legend-copy">Choose fields in sort-priority order for this query's table, card view and Dashboard tile. Each click cycles a field through ascending, descending, then off. The picker shows the selected fields and arrows in priority order. <em>Clear</em> removes every sort and keeps the TFS query's result order; it is disabled when nothing is selected. New queries start with <em>Changed ↓</em> (newest first), and existing single-field defaults are preserved. Clicking a column header or choosing a different sort on the Work Items page or its Dashboard tile overrides this with one field for the query in the current window without changing Preferences; the page and tile always share that override. A saved default change takes effect where no manual override has been chosen.
+			<div class="cc-help-callout">
+				<strong>Returning to the Default Sort</strong>
+				<p>Leaving the Work Items page keeps a manual sort. To go back to this Default Sort after sorting a grid or tile, open a different query on the Work Items page: every other query's page and tile return to its Default Sort. Restarting KCC also resets them.</p>
+			</div>
+		</div>
+	</div>
+	<div class="cc-help-legend-row">
+		<div class="cc-help-legend-label">Severity threshold</div>
+		<div class="cc-help-legend-copy">Shows Critical and High counts in the Work Items header. Once their combined total reaches the threshold they are colored as <span class="over-threshold">⊗ Critical Count</span> and <span class="over-threshold-orange">⚠ High Count</span>, and those items count on the query's rail badge. Clear to hide severity indicators.</div>
+	</div>
+	<div class="cc-help-legend-row">
+		<div class="cc-help-legend-label">Priority threshold</div>
+		<div class="cc-help-legend-copy">Shows Priority 1 and 2 counts in the Work Items header. Once their combined total reaches the threshold they are colored as <span class="over-threshold">‼ Priority 1 Count</span> and <span class="over-threshold-orange">! Priority 2 Count</span>, and those items count on the query's rail badge. Clear to hide priority indicators.</div>
+	</div>
+	<div class="cc-help-legend-row">
+		<div class="cc-help-legend-label">Old threshold</div>
+		<div class="cc-help-legend-copy">Counts items unchanged for more than this many days and displays as <span class="over-threshold-orange">⟳ Old Count</span>; they also count on the query's rail badge. Clear to hide.</div>
+	</div>
+	<div class="cc-help-legend-row">
+		<div class="cc-help-legend-label">Active within</div>
+		<div class="cc-help-legend-copy">
+			When greater than <code>0</code>, filters query results to items <em>you</em> revised within that many days. Clear to show all.
+			<p>A TFS query can only ask about an item's <em>latest</em> revision (<code>Changed Date</code>, <code>Changed By = @Me</code>), so it can't answer "did I touch this in the last N days" - an item you worked yesterday drops out the moment someone else edits it, and an item you never touched shows up because you happened to be the last one in. Active Within instead reads each item's full revision history and keeps the item if <em>any</em> revision in the window is yours.</p>
+			<p>That accuracy costs one extra API call per item in the query. Every query makes that call eventually - it is the same read that fills in comments for the filter - but for the others it happens in the background <em>after</em> the grid is on screen, while this setting has to wait for it before the grid can be drawn at all. Answers are cached per item and reused until the item's changed date moves, which makes repeat refreshes nearly free, but the first run on a large query is noticeably slower - leave it clear unless the query is one you filter down this way. The query's severity, priority, old, and tag counts are all computed <em>after</em> this filter, so they describe your active items rather than the whole query.</p>
+		</div>
+	</div>
+	<div class="cc-help-legend-row">
+		<div class="cc-help-legend-label">Hide query when no work items present</div>
+		<div class="cc-help-legend-copy">Leaves the query out of the rail while it has no items; it comes back as soon as the query finds one. The query you have open stays until you open another. On for a new query. A query saved before this option existed stays in the rail until you turn it on.</div>
+	</div>
+	<div class="cc-help-legend-row">
+		<div class="cc-help-legend-label">Exclude from What's Happening</div>
+		<div class="cc-help-legend-copy">Keeps this query's items out of the Dashboard's <a href="#/whats-happening/work-items">What's Happening</a> list. Its rail badge still counts them. Off for a new query.</div>
 	</div>
 	<div class="cc-help-legend-row cc-help-legend-subheader">
 		<h3 class="cc-help-legend-copy" id="work-items-comment-defaults">Work Items > Comment Defaults</h3>
@@ -212,50 +264,7 @@
 	</div>
 	<div class="cc-help-legend-row">
 		<div class="cc-help-legend-label">Include Severity / Priority / Old Threshold</div>
-		<div class="cc-help-legend-copy">Chooses which threshold categories contribute rows to the Dashboard's <a href="#/reading-dashboard/whats-happening">What's Happening</a> list across all queries. Severity starts on; Priority and Old start off. Disabled categories still contribute to Work Items and query rail badges. Each query's <em>Exclude from What's Happening</em> setting still takes precedence.</div>
-	</div>
-	<div class="cc-help-legend-row cc-help-legend-subheader">
-		<h3 class="cc-help-legend-copy" id="work-items-queries">Work Items > Queries</h3>
-	</div>
-	<div class="cc-help-legend-row">
-		<div class="cc-help-legend-label">Order</div>
-		<div class="cc-help-legend-copy">The queries' order is the order of their entries in the rail and their chips on the Work Items page. Drag a query by its grip, or focus the grip and press <code>Alt+↑</code> / <code>Alt+↓</code>; the new order is saved with Save.</div>
-	</div>
-	<div class="cc-help-legend-row">
-		<div class="cc-help-legend-label">Query ID and Name</div>
-		<div class="cc-help-legend-copy">Use the saved TFS query ID from its URL and choose the label shown in the rail and the Work Items header.</div>
-	</div>
-	<div class="cc-help-legend-row">
-		<div class="cc-help-legend-label">Default Sort</div>
-		<div class="cc-help-legend-copy">Choose one column and direction for this query's table and card view. Both new and existing queries start with <em>Changed ↓</em> (newest first). Choose a field to sort ascending; select it again, or press Enter with the picker closed, to reverse its arrow. Clicking a column header or choosing a different sort on the Work Items page overrides this for the query in the current window without changing Preferences. A saved default change takes effect where no manual override has been chosen.</div>
-	</div>
-	<div class="cc-help-legend-row">
-		<div class="cc-help-legend-label">Severity threshold</div>
-		<div class="cc-help-legend-copy">Shows Critical and High counts in the Work Items header. Once their combined total reaches the threshold they are colored as <span class="over-threshold">⊗ Critical Count</span> and <span class="over-threshold-orange">⚠ High Count</span>, and those items count on the query's rail badge. Clear to hide severity indicators.</div>
-	</div>
-	<div class="cc-help-legend-row">
-		<div class="cc-help-legend-label">Priority threshold</div>
-		<div class="cc-help-legend-copy">Shows Priority 1 and 2 counts in the Work Items header. Once their combined total reaches the threshold they are colored as <span class="over-threshold">‼ Priority 1 Count</span> and <span class="over-threshold-orange">! Priority 2 Count</span>, and those items count on the query's rail badge. Clear to hide priority indicators.</div>
-	</div>
-	<div class="cc-help-legend-row">
-		<div class="cc-help-legend-label">Old threshold</div>
-		<div class="cc-help-legend-copy">Counts items unchanged for more than this many days and displays as <span class="over-threshold-orange">⟳ Old Count</span>; they also count on the query's rail badge. Clear to hide.</div>
-	</div>
-	<div class="cc-help-legend-row">
-		<div class="cc-help-legend-label">Active within</div>
-		<div class="cc-help-legend-copy">
-			When greater than <code>0</code>, filters query results to items <em>you</em> revised within that many days. Clear to show all.
-			<p>A TFS query can only ask about an item's <em>latest</em> revision (<code>Changed Date</code>, <code>Changed By = @Me</code>), so it can't answer "did I touch this in the last N days" - an item you worked yesterday drops out the moment someone else edits it, and an item you never touched shows up because you happened to be the last one in. Active Within instead reads each item's full revision history and keeps the item if <em>any</em> revision in the window is yours.</p>
-			<p>That accuracy costs one extra API call per item in the query. Every query makes that call eventually - it is the same read that fills in comments for the filter - but for the others it happens in the background <em>after</em> the grid is on screen, while this setting has to wait for it before the grid can be drawn at all. Answers are cached per item and reused until the item's changed date moves, which makes repeat refreshes nearly free, but the first run on a large query is noticeably slower - leave it clear unless the query is one you filter down this way. The query's severity, priority, old, and tag counts are all computed <em>after</em> this filter, so they describe your active items rather than the whole query.</p>
-		</div>
-	</div>
-	<div class="cc-help-legend-row">
-		<div class="cc-help-legend-label">Hide query when no work items present</div>
-		<div class="cc-help-legend-copy">Leaves the query out of the rail while it has no items; it comes back as soon as the query finds one. The query you have open stays until you open another. On for a new query. A query saved before this option existed stays in the rail until you turn it on.</div>
-	</div>
-	<div class="cc-help-legend-row">
-		<div class="cc-help-legend-label">Exclude from What's Happening</div>
-		<div class="cc-help-legend-copy">Keeps this query's items out of the Dashboard's <a href="#/reading-dashboard/whats-happening">What's Happening</a> list. Its rail badge still counts them. Off for a new query.</div>
+		<div class="cc-help-legend-copy">Chooses which threshold categories contribute rows to the Dashboard's <a href="#/whats-happening/work-items">What's Happening</a> list across all queries. Severity starts on; Priority and Old start off. Disabled categories still contribute to Work Items and query rail badges. Each query's <em>Exclude from What's Happening</em> setting still takes precedence.</div>
 	</div>
 	<div class="cc-help-legend-row cc-help-legend-subheader">
 		<h3 class="cc-help-legend-copy" id="tools-grazer">Tools > Grazer</h3>

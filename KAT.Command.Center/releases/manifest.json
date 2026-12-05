@@ -42,6 +42,10 @@
 		},
 		{
 			"version": "3.5",
+			"frozen": true
+		},
+		{
+			"version": "3.6",
 			"frozen": false
 		}
 	],
@@ -141,6 +145,12 @@
 			"date": "2026-12-02",
 			"theme": "Ctrl+P opens a command palette for sites, pages, work items, preferences, xDS data and help, and Site Metrics now reports and searches across many tenants at once.",
 			"sha256": "D5D36A307834FA7F5975DBFEBB6C55B77DEB91C62A27212D7A3382A0086DACCA"
+		},
+		{
+			"version": "3.6.0",
+			"date": "2026-12-05",
+			"theme": "KAT Command Center keeps the good stuff moving, even when the wider Conduent neighborhood has a rough day.",
+			"sha256": "62C918A1D5620BEC741B20EC8A9B023FE8E09F25878C35E6B594D1454CB8B6D0"
 		}
 	]
 }
