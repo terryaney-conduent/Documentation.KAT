@@ -1,0 +1,28 @@
+<section data-kind="story">
+	<h3>For the love of Conni...</h3>
+	<p>Never miss out on Conni usage reports again! Now you can run them on your own! Site Metrics adds an <a href="#/site-metrics/analytics">Analytics</a> tab that builds the same report for the selected tenant, whenever you want it.</p>
+	<figure>
+		<img src="media/releases/3.7.0/analytics-report.webp" alt="An Analytics report showing Activity Analytics totals, External Visits collapsed and Internal Visits expanded to show hits by URL" width="1456" height="1170">
+	</figure>
+	<p>Choose a <strong>Period</strong> (Last Week, Last Month, This Week, This Month or Custom), pick what to <strong>Include</strong>, then choose <strong>Run Report</strong> to read it in the app or <strong>Download Excel</strong> to save a workbook. Neither action needs the other. The report covers <strong>Activity Analytics</strong> (logins, navigations, and external and internal visits by URL) and <strong>Conni Chat Analytics</strong>: chat and message totals, error, misuse and out-of-scope rates, tasks, LivePerson escalations, weekly, daily and hourly volume, quality metrics, member feedback and the top 10 chats, users and tasks.</p>
+	<figure>
+		<img src="media/releases/3.7.0/analytics-report-all.webp" alt="A complete Analytics report with every section collapsed, listing the Activity Analytics and Conni Chat Analytics cards and sections" width="1528" height="1211">
+		<figcaption>Every report section, collapsed.</figcaption>
+	</figure>
+	<ul>
+		<li><strong>Excel on your terms.</strong> The workbook is built on your computer and saved to your Downloads folder as <code>kcc-analytics-report-{tenant}.xlsx</code>, following the <a href="#/settings/sentinel-site-metrics-download">Site Metrics Report Download</a> preferences. Add raw visits and chat audits when you need row-level data; ranges with them are limited to 92 days, otherwise 366.</li>
+		<li><strong>Counts that match.</strong> Analytics counts in your computer's time zone. Open the advanced options (the three dots below Include) and turn on <strong>Use Eastern time</strong> to match the scheduled report's counts.</li>
+		<li><strong>What you need.</strong> Both actions need xDS read access for the client; Excel also needs your KAT DataStore sign-in.</li>
+	</ul>
+</section>
+
+<section data-kind="improvements" data-title="Extra Improvements">
+	<ul>
+		<li><a href="#/site-metrics/reading-site-metrics">Site Metrics</a> keeps its header and tabs pinned while each view's inputs scroll beneath them, and each view remembers its own inputs. A download chip shows a running Excel export on every tab.</li>
+		<li>Metric Summary is now <strong>Metrics Summary</strong>, with four selectable KPI cards that show prior values. Partial-day notes move into chart tooltips, and chart descriptions become footers.</li>
+		<li><a href="#/site-metrics/reports">Hourly Activity</a> charts sit side by side until the window is too narrow.</li>
+		<li><a href="#/site-metrics/ad-hoc">Ad Hoc</a> has one tenant picker beside Node and a <strong>Period</strong> picker: Last Hour (the default), Last 12 Hours or whole-day presets that lock From and To.</li>
+		<li><a href="#/site-scope">Site Scope</a> and <a href="#/calcengine-pipeline">CalcEngines</a> drop redundant totals from their headers; Site Scope and <a href="#/hangfire">Hangfire</a> show when they were last polled.</li>
+		<li><a href="#/rble-balancer">RBLe Balancer</a> prefixes its version with v, shows the poll time on the node line and keeps its card layout once it engages.</li>
+	</ul>
+</section>

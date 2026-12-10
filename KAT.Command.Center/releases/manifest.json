@@ -46,6 +46,10 @@
 		},
 		{
 			"version": "3.6",
+			"frozen": true
+		},
+		{
+			"version": "3.7",
 			"frozen": false
 		}
 	],
@@ -151,6 +155,12 @@
 			"date": "2026-12-05",
 			"theme": "KAT Command Center keeps the good stuff moving, even when the wider Conduent neighborhood has a rough day.",
 			"sha256": "62C918A1D5620BEC741B20EC8A9B023FE8E09F25878C35E6B594D1454CB8B6D0"
+		},
+		{
+			"version": "3.7.0",
+			"date": "2026-12-10",
+			"theme": "Feeling left out of the automated Conni client reports?",
+			"sha256": "AA887D49ECDB171425AC968CF7DDD223D835E806549BE70C353945E70BBD07D7"
 		}
 	]
 }
