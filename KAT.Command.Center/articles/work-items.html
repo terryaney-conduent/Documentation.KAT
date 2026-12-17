@@ -73,7 +73,8 @@
 <ol class="cc-help-workflow compact">
 	<li>'Click to copy' ID and Title to easily share or use in commit comments and messages/emails</li>
 	<li>The banner carries who has it and how it got there - <em>Assigned To</em>, <em>Assigned By</em>, <em>Created By</em> and when it last changed - then the classification it was filed under: <em>Type / State</em>, <em>Priority / Severity</em>, and its tags.</li>
-	<li>The header's <strong>⋯</strong> menu holds <em>Edit Task</em>, <em>Triage</em>, <em>Return Task</em> and <em>Close Task</em>, then <em>Follow</em>/<em>Unfollow</em>, <em>View in TFS</em>, <em>Copy Link</em> and <em>Copy ID</em>, and, below a divider, <em>Share KCC Link</em> (see <a href="#/work-items/share-link">Share a work item</a>). The row's <strong>⋯</strong> menu has the same actions.</li>
+	<li>The header's <strong>⋯</strong> menu holds <em>Edit Task</em>, <em>Triage</em>, <em>Return Task</em> and <em>Close Task</em>, then <em>Set to Active</em> when applicable, <em>Follow</em>/<em>Unfollow</em>, <em>View in TFS</em>, <em>Copy Link</em> and <em>Copy ID</em>, and, below a divider, <em>Share KCC Link</em> (see <a href="#/work-items/share-link">Share a work item</a>). The row's <strong>⋯</strong> menu has the same actions.</li>
+	<li><em>Set to Active</em> (<code>a</code>) submits just the State change without opening the edit form. The State chip updates when TFS confirms the change.</li>
 	<li><em>Follow</em> subscribes your signed-in TFS account to the work item; <em>Unfollow</em> removes that subscription. A magnifying glass before the State marks a followed item in the table, cards and detail. Press <code>f</code> on a focused row or in the detail to toggle it. The icon changes only after TFS confirms success; if status cannot be read, Follow stays unavailable until it is read again when the actions menu next opens.</li>
 	<li>Attachment chips enable file download. If a task tag matches a spec sheet attachment, it will be displayed in a separate row for easy access.</li>
 	<li>Keyboard warriors rejoice. <a href="#/keyboard-shortcuts/work-item-detail">Keyboard Shortcuts</a> provide quick access to all the actions you need to manage a work item efficiently.</li>
@@ -105,7 +106,7 @@
 	<tbody>
 		<tr><td><strong>Edit Task</strong></td><td>current</td><td>current</td><td>current</td><td><em>Edit Task</em> default</td></tr>
 		<tr><td><strong>Triage</strong></td><td><code>Active</code></td><td><code>Triaged</code></td><td>current</td><td><em>Triage</em> default</td></tr>
-		<tr><td><strong>Return Task</strong></td><td>current</td><td><code>Pending</code></td><td>previous owner</td><td><em>Return Task</em> default</td></tr>
+		<tr><td><strong>Return Task</strong></td><td><code>Active</code> if <code>Proposed</code>, otherwise current</td><td><code>Pending</code></td><td>previous owner</td><td><em>Return Task</em> default</td></tr>
 		<tr><td><strong>Close Task</strong></td><td><code>Closed</code></td><td>current</td><td>current</td><td><em>Close Task</em> default</td></tr>
 	</tbody>
 </table>
