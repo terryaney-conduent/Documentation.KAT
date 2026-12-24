@@ -1,0 +1,40 @@
+<section data-kind="story">
+	<h3>Ad Hoc shows its work</h3>
+	<p><a href="#/site-metrics/ad-hoc">Ad Hoc</a> now tells you exactly what Sentinel ran and lets you take the results with you.</p>
+	<ul>
+		<li><strong>See the query.</strong> Click <strong>SQL</strong> beside the pager to see and copy the statement Sentinel ran for that page, with its parameter values. <strong>EF</strong> shows the closest Entity Framework form of the same query.</li>
+		<li><strong>Take it to Excel.</strong> The download menu's <strong>Download</strong> saves the loaded rows in their current sort and quick filter. <strong>Download All</strong> reruns the whole search on Sentinel, up to 92 days, without the quick filter or page limit. Both save a CSV to your Downloads folder and keep running if you leave the page.</li>
+		<li><strong>More than the site.</strong> Activity searches the site's own application by default. Open the advanced options and use the <strong>Include</strong> picker, now first on that row, to add API applications such as WebService.Proxy.</li>
+		<li><strong>Know what came back.</strong> Requests that returned raw validation results show as an amber <strong>422 / 200</strong> and sort as 422. Admin Auth ID shows the recorded value, including the admin's role.</li>
+		<li><strong>Know how long it took.</strong> A clock beside the download button shows each search's elapsed seconds, and turns red when the read times out.</li>
+	</ul>
+</section>
+
+<section data-kind="story">
+	<h3>Everyone counts, unless you say otherwise</h3>
+	<p>Site Metrics KPIs, reports and <a href="#/site-metrics/ad-hoc">Ad Hoc</a> searches now always include sample participants and admin impersonations, so their numbers match what actually happened on the site.</p>
+	<p><a href="#/site-metrics/analytics">Analytics</a> is where you choose. Its <strong>Include</strong> picker adds a <strong>Population</strong> section with <strong>Sample Participants</strong> (Auth IDs starting 011) and <strong>Admin Impersonations</strong>. Leave them off and Analytics excludes that activity from every report source, including admin-submitted feedback. Each Sentinel node's switches in <a href="#/settings/sentinel-site-metrics">Preferences &gt; Sentinel</a> set the starting choice; new nodes start with both on unless they look like production.</p>
+	<p>The same picker gathers the report's <strong>Advanced Options</strong>: <strong>Client API Fields</strong>, <strong>Eastern Time</strong> to match the scheduled report's counts, and the <strong>Client Auth ID Label</strong>.</p>
+</section>
+
+<section data-kind="improvements" data-title="Work Item Improvements">
+	<ul>
+		<li><strong>Set to Active</strong> (<code>A</code>) sits above Follow in the row and Detail menus of any work item that is not Active. It changes only State, after TFS confirms it. See <a href="#/keyboard-shortcuts/work-items-grid">Work Items grid</a> shortcuts.</li>
+		<li>Returning a Proposed task now suggests Active as its new State; other states are left as they are.</li>
+		<li>The Task Created confirmation shows View on TFS and the share links as icon links, and its only button is Close.</li>
+	</ul>
+</section>
+
+<section data-kind="improvements" data-title="Sentinel Improvements">
+	<ul>
+		<li>Sentinel, KAT DataStore sign-in and TFS gateway outages use the same wording everywhere. <a href="#/whats-happening/shared-notices">What's Happening</a> folds Work Items queries, balancers and Hangfire nodes that fail together into one row, and a failed Dashboard tile points there instead of repeating the error.</li>
+		<li>A Site Metrics KPI failure adds a warning row to <a href="#/whats-happening/site-metrics">What's Happening</a>.</li>
+		<li>The command palette's <code>xds</code> groups list your site catalog's tenants, with the current site's groups first.</li>
+	</ul>
+</section>
+
+<section data-kind="fixes">
+	<ul>
+		<li>The Analytics Excel workbook puts the feedback-by-type table under Conni Member Feedback, keeps FeedbackAudit columns in order and wraps long comments; the Quality Metrics card heading lines up again.</li>
+	</ul>
+</section>

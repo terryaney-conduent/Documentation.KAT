@@ -5459,6 +5459,21 @@ label:not(.form-switch) > :is(input[type=checkbox], input[type=radio]):disabled 
   color: var(--kcc-muted);
 }
 
+.kcc-picker-menu:has(.kcc-picker-fields) .kcc-picker-list {
+  max-height: none;
+  overflow-y: visible;
+}
+
+.kcc-picker-fields {
+  display: grid;
+  gap: var(--kcc-space-1);
+  padding: var(--kcc-space-1) var(--bs-dropdown-item-padding-x);
+}
+
+.kcc-picker-multi .kcc-picker-fields {
+  padding-inline-start: calc(var(--bs-dropdown-item-padding-x) + 0.5rem + var(--kcc-space-2));
+}
+
 .kcc-picker-hint {
   margin-top: var(--kcc-space-1);
   padding: var(--kcc-space-1) var(--kcc-space-2) 0;
