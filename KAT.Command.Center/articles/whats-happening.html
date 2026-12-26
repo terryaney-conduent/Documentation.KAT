@@ -72,10 +72,11 @@
 <div class="table-responsive" tabindex="0" role="region" aria-label="Site Metrics activity rules">
 <table class="cc-help-table">
 	<tr><th>Row</th><th>Appears when</th><th>Actions</th><th>Lasts</th><th>&times;</th></tr>
-	<tr><td>Repeated slow reads</td><td>An endpoint reaches the slow-read guard's limit and the Site Metrics KPI is displayed. The row is red and names the node.</td><td>Follow its instruction to save the log and send it to the KAT Development team.</td><td>Until restart; hiding the KPI hides the notice, not the guard.</td><td>No</td></tr>
+	<tr><td>Polling paused</td><td>An endpoint had three timeouts or ten slow reads within twenty minutes and the Site Metrics KPI is displayed. The row is red and names the node and when polling restarts.</td><td>Dismiss it to resume polling now.</td><td>Until the pause ends (15, 30 or 60 minutes); hiding the KPI hides the row, not the pause.</td><td>Yes, resumes polling</td></tr>
+	<tr><td>Slow web server</td><td>One web server answered three slow Site Metrics reads within twenty minutes. Amber; names the node and server.</td><td>None.</td><td>While that server keeps answering slowly; two quick answers from it clear it.</td><td>Yes</td></tr>
 </table>
 </div>
-<p>Site Metrics never adds its own rail badge. Its visible red notice does count toward the Dashboard badge. See <a href="#/site-metrics">Site Metrics</a> for read limits, stale values and slow-read protection.</p>
+<p>Site Metrics never adds its own rail badge. Its visible red and amber rows do count toward the Dashboard badge. See <a href="#/site-metrics">Site Metrics</a> for read limits, stale values and slow-read protection.</p>
 
 <h2 id="rble-balancer"><svg class="kcc-icon me-1" aria-hidden="true"><use href="#kcc-i-balancer"></use></svg>RBLe Balancer</h2>
 <p>Each configured balancer contributes its most pressing problem on its selected host. Unknown hosts contribute separate warnings.</p>
