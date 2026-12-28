@@ -73,10 +73,10 @@
 		</div>
 	</div>
 	<div class="cc-help-legend-row">
-		<div class="cc-help-legend-label">Release Failed /<br/>Canceled Inflight</div>
+		<div class="cc-help-legend-label">Release Failed /<br/>Canceled Inflight /<br/>Approval Rejected</div>
 		<div class="cc-help-legend-demo">
-			<span class="badge rounded-pill kcc-chip kcc-chip--env kcc-tone-danger" role="img" aria-label="Failed"><svg class="kcc-icon" aria-hidden="true"><use href="#kcc-i-close"></use></svg></span> <span class="badge rounded-pill kcc-chip kcc-chip--env kcc-tone-danger" role="img" aria-label="Canceled in flight"><svg class="kcc-icon" aria-hidden="true"><use href="#kcc-i-slash"></use></svg></span>
-			<span class="cc-help-legend-copy">Release failed or was canceled in-flight, hover for details or click to redeploy.</span>
+			<span class="badge rounded-pill kcc-chip kcc-chip--env kcc-tone-danger" role="img" aria-label="Failed"><svg class="kcc-icon" aria-hidden="true"><use href="#kcc-i-close"></use></svg></span> <span class="badge rounded-pill kcc-chip kcc-chip--env kcc-tone-danger" role="img" aria-label="Canceled in flight or approval rejected"><svg class="kcc-icon" aria-hidden="true"><use href="#kcc-i-slash"></use></svg></span>
+			<span class="cc-help-legend-copy">Release failed, was canceled in-flight, or its approval was rejected before deploying. Hover for details (including who rejected it) or click to redeploy.</span>
 		</div>
 	</div>
 	<div class="cc-help-legend-row cc-help-legend-subheader">
@@ -118,7 +118,8 @@
 	<p>If a chosen release cannot be resolved, the page shows an amber warning with the range pickers still available so you can choose an active release.</p>
 </div>
 
-<div class="cc-help-callout warning"><strong>Comparison Unavailable</strong>The following cases can result in a grey <b>Nothing to compare</b> or amber <b>Unavailable</b> state: no PROD-complete release yet (brand new pipeline) or only a single PROD-complete release with nothing to compare against.</div>
+<p>For a pipeline with only one environment, Auto uses releases that succeeded in that environment, whatever its name. The same From/To rules apply.</p>
+<div class="cc-help-callout warning"><strong>Comparison Unavailable</strong>The following cases can result in a grey <b>Nothing to compare</b> or amber <b>Unavailable</b> state: no completed deployment yet (brand new pipeline) or only one completed deployment with nothing to compare against.</div>
 
 <h2 id="cleanup">Run Cleanup</h2>
 

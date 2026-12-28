@@ -40,7 +40,7 @@
 <table class="cc-help-table">
 	<tr><th>Row</th><th>Appears when</th><th>Actions</th><th>Lasts</th><th>&times;</th></tr>
 	<tr><td>Waiting for approval</td><td>A release has stages you can approve and no watched row already carries its approval chips. One amber row per release.</td><td>Opens Pipeline; each offered environment chip asks you to confirm its approval.</td><td>While approvals remain and are not dismissed.</td><td>Yes, until restart</td></tr>
-	<tr><td>Failed stage</td><td>A stage failed or partially succeeded and no newer release covers it.</td><td>Opens Pipeline; redeploy is offered when available.</td><td>Until a newer release covers it or the condition clears.</td><td>No</td></tr>
+	<tr><td>Failed stage</td><td>A stage failed, partially succeeded or had its approval rejected, and no newer release covers it. A rejected approval shows a circle-slash chip and who rejected it.</td><td>Opens Pipeline; redeploy is offered when available.</td><td>Until a newer release covers it or the condition clears.</td><td>Rejected approvals only, until restart</td></tr>
 	<tr><td>Failed build</td><td>A build on the selected site's Pipeline failed or was canceled.</td><td>Opens Pipeline; Queue Build is offered when available.</td><td>Until it leaves the card.</td><td>No</td></tr>
 	<tr><td>Commits waiting for a build</td><td>The Pipeline found commits no build includes yet.</td><td>Opens Pipeline.</td><td>Until built, changing site or dismissal.</td><td>Yes, until restart</td></tr>
 	<tr><td>Cleanup ready</td><td>The Pipeline has cleanup actions ready.</td><td>Opens Pipeline.</td><td>While actions are ready and not dismissed.</td><td>Yes, until restart</td></tr>
