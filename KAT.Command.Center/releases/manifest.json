@@ -167,6 +167,12 @@
 			"date": "2026-12-24",
 			"theme": "Site Metrics Ad Hoc shows its queries and exports, Analytics alone decides who counts, and work items gain a Set to Active shortcut.",
 			"sha256": "8768B9ACBC5EDDDDB26D8EE683F4950E5E6695B9195B9E60B1F1ED3B20209F1B"
+		},
+		{
+			"version": "3.7.11",
+			"date": "2026-12-30",
+			"theme": "Analytics always reports in Eastern time.",
+			"sha256": "A106AFD3269162705602C96EB52617C38CC89DE84146BBF8518730C56A561EFE"
 		}
 	]
 }
